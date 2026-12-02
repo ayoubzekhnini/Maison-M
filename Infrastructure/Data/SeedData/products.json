@@ -1,0 +1,97 @@
+[
+  {
+    "Name": "Savon noir à l’eucalyptus + Kiyassa offerte",
+    "Description": "Le duo incontournable du rituel hammam marocain ✨\n\nProfitez de notre savon noir à l’eucalyptus accompagné d’une Kiyassa OFFERTE 🎁 !\n\nLe savon noir prépare la peau avant l’exfoliation. Associé à la Kiyassa (gant Kessa) offerte, il aide à éliminer les cellules mortes et les impuretés pour retrouver une peau douce, lisse et purifiée.\n\n🌿 Retrouvez chez vous les bienfaits du rituel traditionnel marocain du hammam grâce à ce duo indispensable.\n\n🎁 1 savon noir à l’eucalyptus + 1 Kiyassa offerte.",
+    "Price": 10.99,
+    "PictureUrl": "images/products/savon-noir.jpeg",
+    "ProductTypeName": "Savon",
+    "ProductCategoryNames": [
+      "Corps"
+    ]
+  },
+  {
+    "Name": "Eau de rose - 60ml",
+    "Description": "🌹 Eau de Rose – Fraîcheur & Douceur\n\nDécouvrez notre eau de rose, un soin délicat inspiré des rituels de beauté marocains.\n\nElle apporte une agréable sensation de fraîcheur et de douceur à la peau, tout en laissant un parfum floral subtil et raffiné.\n\nIdéale pour rafraîchir et parfumer délicatement la peau au quotidien.\n\n🌸 Un geste simple pour une peau fraîche et délicatement parfumée.",
+    "Price": 5.99,
+    "PictureUrl": "images/products/eau-rose.jpeg",
+    "ProductTypeName": "Eau florale",
+    "Format": "60 ml",
+    "ProductCategoryNames": [
+      "Visage"
+    ]
+  },
+  {
+    "Name": "Huile d’argan",
+    "Description": "🌿 Huile d’Argan – Soin Naturel & Nourrissant\n\nDécouvrez notre huile d’argan, un trésor de beauté traditionnel du Maroc.\n\nNaturellement riche en acides gras et en vitamine E, elle aide à nourrir et assouplir la peau tout en apportant douceur et brillance aux cheveux.\n\n✨ Idéale pour prendre soin de votre visage, de votre corps et de vos cheveux.\n\n🇲🇦 Un incontournable des rituels de beauté marocains.",
+    "Price": 15.99,
+    "PictureUrl": "images/products/huil-argan.jpeg",
+    "ProductTypeName": "Huile",
+    "ProductCategoryNames": [
+      "Corps",
+      "Cheveux",
+      "Visage"
+    ]
+  },
+  {
+    "Name": "Poudre de Sidr",
+    "Description": "🌿 Poudre de Sidr – Soin Végétal Traditionnel\n\nLa poudre de Sidr est une poudre végétale traditionnelle idéale pour prendre soin des cheveux et du cuir chevelu.\n\n✨ Elle nettoie en douceur et aide à fortifier les cheveux tout en leur apportant volume et légèreté.\n\n🧴 À utiliser en shampoing avec de l’eau ou en masque avec du yaourt ou de l’aloe vera.\n\n🇲🇦 Un soin naturel inspiré des traditions marocaines.",
+    "Price": 8.99,
+    "PictureUrl": "images/products/sidr.jpeg",
+    "ProductTypeName": "Poudre",
+    "ProductCategoryNames": [
+      "Cheveux"
+    ]
+  },
+  {
+    "Name": "Gommage à la Rose",
+    "Description": "🌹 Gommage à la Rose – Douceur & Éclat\n\nOffrez à votre peau un véritable moment de douceur avec notre gommage à la rose.\n\nSa texture délicatement exfoliante aide à éliminer les cellules mortes et les impuretés, laissant la peau douce, lisse et lumineuse.\n\n🌸 Enveloppée d’un parfum délicat de rose, votre peau retrouve une agréable sensation de fraîcheur et de confort.\n\n✨ Un soin idéal pour transformer votre routine beauté en un instant cocooning.",
+    "Price": 14.99,
+    "PictureUrl": "images/products/gommage-corpo-rose.jpeg",
+    "ProductTypeName": "Gommage",
+    "ProductCategoryNames": [
+      "Corps"
+    ]
+  },
+  {
+    "Name": "Rhassoul",
+    "Description": "🌿 Rhassoul – Argile Naturelle du Maroc\n\nDécouvrez le rhassoul, une argile minérale traditionnelle du Maroc, utilisée depuis des générations dans les rituels de beauté.\n\nIl aide à absorber l’excès de sébum et à nettoyer la peau et les cheveux en douceur.\n\n✨ Idéal pour préparer des masques naturels pour le visage, le corps et les cheveux.\n\n🇲🇦 Un incontournable des soins naturels marocains.",
+    "Price": 9.99,
+    "PictureUrl": "images/products/rhassoul.jpeg",
+    "ProductTypeName": "Argile",
+    "ProductCategoryNames": [
+      "Corps",
+      "Cheveux",
+      "Visage"
+    ]
+  },
+  {
+    "Name": "Tabrima",
+    "Description": "🌿 Tabrima – Mélange Traditionnel de Poudres Végétales\n\nDécouvrez la Tabrima, un mélange traditionnel de plusieurs poudres végétales soigneusement sélectionnées pour prendre soin de la peau et des cheveux.\n\nElle contient notamment de l’aker fassi, du basilic, du riz, des fèves, de la lavande, de la camomille, du romarin et du thym.\n\n✨ Ce mélange s’intègre facilement dans votre routine beauté pour nettoyer et adoucir la peau.\n\n🤍 Un soin inspiré des traditions marocaines pour un véritable moment de bien-être.",
+    "Price": 12.99,
+    "PictureUrl": "images/products/tabrima.jpeg",
+    "ProductTypeName": "Poudre",
+    "ProductCategoryNames": [
+      "Corps"
+    ]
+  },
+  {
+    "Name": "Poudre de Nila",
+    "Description": "💙 Poudre de Nila – Soin Beauté Traditionnel\n\nDécouvrez la poudre de Nila, un ingrédient traditionnel utilisé dans les rituels de beauté marocains.\n\nElle est particulièrement appréciée dans les soins du corps pour préparer des masques et des mélanges beauté.\n\n✨ À mélanger avec de l’eau de rose, du yaourt ou d’autres ingrédients naturels pour réaliser vos soins maison.\n\n🇲🇦 Un soin inspiré des traditions marocaines pour prendre soin de votre peau.",
+    "Price": 12.99,
+    "PictureUrl": "images/products/nila.jpeg",
+    "ProductTypeName": "Poudre",
+    "ProductCategoryNames": [
+      "Visage"
+    ]
+  },
+  {
+    "Name": "Tagine aker fassi magique",
+    "Description": "❤️ Aker Fassi – Beauté Traditionnelle Marocaine\n\nDécouvrez notre joli Aker Fassi traditionnel marocain, présenté dans un petit pot en forme de tagine.\n\n✨ Produit artisanal et authentique.\n\n💋 Utilisé traditionnellement pour colorer les lèvres et les joues et leur apporter une jolie teinte rouge.\n\n🌹 Une belle couleur inspirée des secrets de beauté marocains.\n\n🏺 Un petit pot décoratif qui rappelle le traditionnel tagine marocain.",
+    "Price": 5.5,
+    "PictureUrl": "images/products/Aker-fassi.jpeg",
+    "ProductTypeName": "Poudre",
+    "ProductCategoryNames": [
+      "Maquillage"
+    ]
+  }
+]

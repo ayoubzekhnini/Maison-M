@@ -1,0 +1,56 @@
+<article class="mx-auto max-w-3xl py-10 text-sm leading-relaxed text-ink-soft">
+  <h1 class="mb-8 font-display text-4xl font-medium text-ink">Mentions légales &amp; confidentialité</h1>
+
+  <section class="mb-8">
+    <h2 class="mb-3 font-display text-2xl font-semibold text-ink">Éditeur du site</h2>
+    @for (line of publisher; track line.label) {
+    <p><span class="font-medium text-ink">{{ line.label }} :</span> {{ line.value }}</p>
+    }
+    <p><span class="font-medium text-ink">Contact :</span>&ngsp;<a class="link" [href]="'mailto:' + email">{{ email }}</a></p>
+  </section>
+
+  @if (host.length > 0) {
+  <section class="mb-8">
+    <h2 class="mb-3 font-display text-2xl font-semibold text-ink">Hébergement</h2>
+    @for (line of host; track line.label) {
+    <p><span class="font-medium text-ink">{{ line.label }} :</span> {{ line.value }}</p>
+    }
+  </section>
+  }
+
+  <section class="mb-8">
+    <h2 class="mb-3 font-display text-2xl font-semibold text-ink">Vente des produits</h2>
+    <p>
+      Ce site est une vitrine : aucune commande ni aucun paiement n'y sont effectués. Les achats se font sur
+      <a class="link" [href]="vintedUrl" target="_blank" rel="noopener noreferrer">notre boutique Vinted</a>, selon les
+      conditions de Vinted. Les prix affichés ici sont indicatifs : celui de l'annonce Vinted fait foi.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="mb-3 font-display text-2xl font-semibold text-ink">Données personnelles</h2>
+    <ul class="flex list-disc flex-col gap-2 pl-5">
+      <li>Aucun compte visiteur, aucun cookie publicitaire, aucun traceur tiers. Les polices et images sont servies par ce site.</li>
+      <li>
+        <span class="font-medium text-ink">Mesure d'audience anonyme :</span> nous comptons les visites et les fiches produit
+        consultées. Pour ne compter un visiteur qu'une fois par jour, une empreinte technique irréversible est calculée à partir
+        de l'adresse IP et du navigateur, avec une clé qui change chaque jour, puis effacée. Votre visite n'est pas comptée si
+        votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).
+      </li>
+      <li>
+        <span class="font-medium text-ink">Journaux techniques :</span> comme tout serveur web, le nôtre enregistre brièvement les
+        requêtes (dont l'adresse IP) pour la sécurité et le dépannage. Ces journaux sont de taille limitée et écrasés automatiquement.
+      </li>
+      <li>
+        <span class="font-medium text-ink">Contact :</span> le formulaire de contact n'envoie rien au site, il prépare un e-mail
+        dans votre messagerie. Les messages reçus servent uniquement à vous répondre.
+      </li>
+      <li>
+        Vous pouvez demander l'accès, la rectification ou la suppression de vos données à
+        <a class="link" [href]="'mailto:' + email">{{ email }}</a>, et saisir la CNIL (cnil.fr) en cas de difficulté.
+      </li>
+    </ul>
+  </section>
+
+  <a routerLink="/" class="btn btn-secondary">Retour à l'accueil</a>
+</article>

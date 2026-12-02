@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <ProjectReference Include="..\Core\Core.csproj" />
+  </ItemGroup>
+
+  <!-- Données de seed embarquées dans la DLL : non copiées en clair sur le serveur -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\SeedData\*.json" LogicalName="Infrastructure.SeedData.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

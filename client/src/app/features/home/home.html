@@ -1,0 +1,408 @@
+<div class="home-bleed bg-cream text-cocoa">
+
+    <!-- ============ HERO ============ -->
+    <section class="zellige-bg relative overflow-hidden" style="--zellige-opacity: .07">
+        <!-- halos décoratifs -->
+        <div class="pointer-events-none absolute -top-40 -right-40 h-[36rem] w-[36rem] rounded-full bg-sand/80 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-rose/15 blur-3xl"></div>
+
+        <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-14 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+
+            <!-- Texte -->
+            <div class="fade-up max-w-xl">
+                <p class="eyebrow mb-6 flex items-center gap-3">
+                    <i class="khatam text-gold text-[11px]"></i>
+                    L'art des rituels marocains
+                </p>
+
+                <h1 class="font-display text-5xl font-medium leading-[1.02] md:text-7xl">
+                    L'héritage marocain,
+                    <span class="italic text-gold">sublimé par la beauté.</span>
+                </h1>
+
+                <p class="mt-7 text-lg leading-relaxed text-cocoa-light">
+                    Offrez à votre peau un voyage au cœur des traditions marocaines.
+                    De l'authenticité du savon noir aux bienfaits du rhassoul,
+                    en passant par la douceur de l'eau de rose et les vertus précieuses
+                    de l'huile d'argan, chaque soin célèbre un savoir-faire ancestral.
+                </p>
+
+                <p class="mt-4 text-base leading-relaxed text-cocoa-light">
+                    Inspirée des rituels du hammam et façonnée au Maroc,
+                    MAISON M transforme chaque geste de beauté en un véritable
+                    moment de bien-être, de douceur et d'évasion.
+                </p>
+
+                <div class="ornament ornament-left mt-7 justify-start"><i></i></div>
+                <p class="mt-3 font-display text-xl font-semibold italic text-gold-dark">
+                    MAISON M — La tradition marocaine, l'élégance du soin.
+                </p>
+
+                <div class="mt-9 flex flex-wrap items-center gap-4">
+                    <a routerLink="/shop" class="btn btn-primary btn-lg group">
+                        Découvrir la boutique
+                        <mat-icon
+                            class="text-[18px]! h-[18px]! w-[18px]! transition-transform duration-300 group-hover:translate-x-1">arrow_forward</mat-icon>
+                    </a>
+
+                    <a href="#rituel" class="btn btn-secondary btn-lg">
+                        Le rituel hammam
+                    </a>
+                </div>
+
+                <!-- Preuves sociales -->
+                <div class="mt-12 grid max-w-md grid-cols-3 divide-x divide-cocoa/10 border-y border-cocoa/10 py-5 text-center">
+                    <div class="px-2">
+                        <p class="font-display text-3xl font-semibold">100&nbsp;%</p>
+                        <p class="text-[11px] uppercase tracking-widest text-cocoa-light">Naturel</p>
+                    </div>
+                    <div class="px-2">
+                        <p class="font-display text-3xl font-semibold">Vinted</p>
+                        <p class="text-[11px] uppercase tracking-widest text-cocoa-light">Commande</p>
+                    </div>
+                    <div class="px-2">
+                        <p class="font-display text-3xl font-semibold">Maroc</p>
+                        <p class="text-[11px] uppercase tracking-widest text-cocoa-light">Origine</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visuel en arche -->
+            <div class="fade-up fade-delay relative mx-auto w-full max-w-md lg:max-w-none">
+                <!-- double cadre doré en arche -->
+                <div class="absolute -inset-4 rounded-t-full border border-gold/50"></div>
+                <div class="absolute -inset-8 hidden rounded-t-full border border-gold/20 md:block"></div>
+
+                <!-- étoiles khatam décoratives -->
+                <i class="khatam absolute -top-3 left-1/2 z-10 -translate-x-1/2 bg-cream p-1 text-[22px] text-gold" style="outline: 6px solid var(--theme-surface-alt)"></i>
+
+                <div class="relative aspect-[4/5] overflow-hidden rounded-t-full shadow-hero">
+                    <img src="/images/hammam.jpg" width="1024" height="1024" fetchpriority="high" decoding="async"
+                        alt="Gamme de soins Maison M : savon noir, rhassoul, huile d'argan, eau de rose"
+                        class="h-full w-full object-cover object-center">
+
+                    <!-- Titre de marque (couleur : --theme-hero-title dans theme.css) -->
+                    <p class="hero-title pointer-events-none absolute inset-x-0 top-[13%] text-center font-display text-4xl font-semibold uppercase tracking-[0.28em] text-hero-title md:text-5xl">
+                        Maison M
+                    </p>
+                </div>
+
+                <!-- Badge flottant -->
+                <div class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl border border-gold/30 bg-surface/90 px-5 py-4 shadow-xl backdrop-blur md:-left-10">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sand text-gold-dark">
+                        <mat-icon class="text-[22px]! h-[22px]! w-[22px]!">spa</mat-icon>
+                    </span>
+
+                    <div>
+                        <p class="text-sm font-semibold">Fait main au Maroc</p>
+                        <p class="text-xs text-cocoa-light">Ingrédients sourcés localement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BANDEAU INGRÉDIENTS (défilant) ============ -->
+    <section class="overflow-hidden bg-cocoa py-4 text-cream" aria-label="Nos ingrédients">
+        <div class="marquee">
+            @for (round of [0, 1]; track round) {
+            <ul class="marquee-track" [attr.aria-hidden]="round === 1">
+                @for (name of ingredients; track name) {
+                <li class="flex items-center gap-8 font-display text-2xl italic">
+                    {{ name }}
+                    <i class="khatam text-gold text-[12px]"></i>
+                </li>
+                }
+            </ul>
+            }
+        </div>
+    </section>
+
+    <!-- ============ RÉASSURANCE ============ -->
+    <section class="border-b border-cocoa/10 bg-surface/70">
+        <div class="mx-auto grid w-fit max-w-7xl gap-6 px-6 py-9 md:w-auto md:grid-cols-3">
+            @for (item of perks; track item.title) {
+            <div class="flex items-center gap-4">
+                <span class="khatam-badge">
+                    <mat-icon class="text-[22px]! h-[22px]! w-[22px]!">{{ item.icon }}</mat-icon>
+                </span>
+                <div>
+                    <p class="text-sm font-semibold">{{ item.title }}</p>
+                    <p class="text-xs text-cocoa-light">{{ item.text }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- ============ NOS UNIVERS (produits issus de la base) ============ -->
+    @if (!universesFailed()) {
+    <section class="mx-auto max-w-7xl px-6 py-16 md:py-28">
+        <div class="section-head mb-10 md:mb-14">
+            <p class="eyebrow">Nos univers</p>
+            <h2>Des trésors de la nature marocaine</h2>
+            <div class="ornament"><i></i></div>
+        </div>
+
+        @if (universes(); as u) {
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            @for (c of u.categories; track c.slug) {
+            <article class="flex flex-col rounded-3xl border border-line bg-surface p-5 transition-shadow duration-300 hover:shadow-card-hover">
+                <h3 class="font-display text-3xl font-semibold">
+                    <a routerLink="/shop" [queryParams]="{ category: c.slug }" class="hover:text-gold-dark">{{ c.name }}</a>
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-cocoa-light">{{ universeTexts[c.slug] }}</p>
+
+                <ul class="mt-5 grid grid-cols-3 gap-2">
+                    @for (p of c.products; track p.id) {
+                    <li>
+                        <a [routerLink]="['/shop', p.id]" class="group block">
+                            <!-- 3:4 = format des photos : image entière, jamais recadrée -->
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl border border-line bg-surface-alt">
+                                @if (p.discountPercentage) {
+                                <span class="badge absolute top-1 left-1 z-10 bg-danger! px-1.5! text-white!">-{{ p.discountPercentage | number: '1.0-0' }} %</span>
+                                }
+                                @if (p.pictureUrl) {
+                                <img [src]="p.pictureUrl" [alt]="p.name" width="300" height="400" decoding="async" loading="lazy"
+                                    class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+                                }
+                            </span>
+                            <span class="mt-2 line-clamp-2 block text-center text-xs font-medium leading-tight text-cocoa group-hover:text-gold-dark">{{ p.name }}</span>
+                        </a>
+                    </li>
+                    }
+                </ul>
+
+                <div class="mt-auto pt-5">
+                    <a routerLink="/shop" [queryParams]="{ category: c.slug }" class="btn btn-secondary w-full">
+                        Voir {{ c.name }} ({{ c.count }})
+                        <mat-icon class="text-[18px]! h-[18px]! w-[18px]!">arrow_forward</mat-icon>
+                    </a>
+                </div>
+            </article>
+            }
+        </div>
+
+        <!-- Coffrets : la section apparaît dès qu'un produit de type "Coffret" est publié -->
+        @if (u.bundles; as bundles) {
+        <article class="mt-8 rounded-3xl border border-gold/40 bg-sand p-5 md:p-8">
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <p class="eyebrow mb-1">À offrir ou à s'offrir</p>
+                    <h3 class="font-display text-3xl font-semibold">Nos coffrets</h3>
+                </div>
+                <a routerLink="/shop" [queryParams]="{ type: bundles.slug }" class="btn btn-primary">
+                    Voir les coffrets ({{ bundles.count }})
+                </a>
+            </div>
+            <ul class="mx-auto grid max-w-3xl grid-cols-3 gap-3 md:gap-4">
+                @for (p of bundles.products; track p.id) {
+                <li>
+                    <a [routerLink]="['/shop', p.id]" class="group block">
+                        <span class="relative block aspect-[3/4] overflow-hidden rounded-xl border border-line bg-surface">
+                            @if (p.discountPercentage) {
+                            <span class="badge absolute top-2 left-2 z-10 bg-danger! text-white!">-{{ p.discountPercentage | number: '1.0-0' }} %</span>
+                            }
+                            @if (p.pictureUrl) {
+                            <img [src]="p.pictureUrl" [alt]="p.name" width="300" height="400" decoding="async" loading="lazy"
+                                class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+                            }
+                        </span>
+                        <span class="mt-2 line-clamp-2 block text-center text-sm font-medium">{{ p.name }}</span>
+                    </a>
+                </li>
+                }
+            </ul>
+        </article>
+        }
+        } @else {
+        <!-- Squelette : évite que la page "saute" pendant le chargement -->
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
+            @for (i of [1, 2, 3, 4]; track i) {
+            <div class="h-[32rem] animate-pulse rounded-3xl border border-line bg-surface-alt"></div>
+            }
+        </div>
+        }
+    </section>
+    }
+
+    <!-- ============ À PROPOS ============ -->
+    <section id="apropos" class="zellige-bg relative overflow-hidden border-y border-cocoa/10 bg-surface"
+        style="--zellige-opacity: .05">
+        <div class="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 md:py-28 lg:grid-cols-2">
+
+            <!-- Visuel -->
+            <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
+                <div class="absolute -bottom-4 -right-4 h-full w-full rounded-[2rem] border border-gold/50"></div>
+                <div class="relative overflow-hidden rounded-[2rem] shadow-hero">
+                    <img src="/images/Page1.jpeg" alt="La gamme Maison M : sidr, rhassoul, savon noir, gommage à la rose, huile d'argan et eau de rose"
+                        loading="lazy" class="aspect-[3/2] w-full object-cover object-center">
+                </div>
+                <div class="absolute -top-5 -left-3 flex items-center gap-3 rounded-2xl border border-gold/30 bg-surface px-5 py-3 shadow-xl md:-left-8">
+                    <i class="khatam text-gold text-[20px]"></i>
+                    <div>
+                        <p class="font-display text-lg font-semibold leading-none">Fabriqué au Maroc</p>
+                        <p class="mt-1 text-[11px] uppercase tracking-widest text-cocoa-light">Savoir-faire artisanal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texte -->
+            <div>
+                <p class="eyebrow mb-4">À propos</p>
+                <h2 class="font-display text-4xl font-medium leading-[1.08] md:text-5xl">
+                    Maison M, l'âme du <span class="italic text-gold">hammam marocain</span>
+                </h2>
+                <div class="ornament ornament-left mt-5 justify-start"><i></i></div>
+
+                <p class="mt-6 text-base leading-relaxed text-cocoa-light">
+                    Au Maroc, le hammam n'est pas qu'un soin : c'est un rendez-vous avec soi-même,
+                    un temps de pause transmis de génération en génération. MAISON M est née
+                    de cette envie de faire entrer ce rituel chez vous.
+                </p>
+                <p class="mt-4 text-base leading-relaxed text-cocoa-light">
+                    Nous réunissons les grands classiques de la beauté marocaine — savon noir,
+                    rhassoul, huile d'argan, eau de rose, sidr, nila, tabrima — dans des formules
+                    simples, 100&nbsp;% naturelles, façonnées au Maroc.
+                </p>
+
+                <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+                    @for (v of values; track v.title) {
+                    <li class="rounded-card border border-line bg-surface-alt/70 p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/60">
+                        <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sand text-gold-dark">
+                            <mat-icon class="text-[22px]! h-[22px]! w-[22px]!">{{ v.icon }}</mat-icon>
+                        </span>
+                        <p class="font-display text-xl font-semibold leading-tight">{{ v.title }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-cocoa-light">{{ v.text }}</p>
+                    </li>
+                    }
+                </ul>
+
+                <a routerLink="/shop" class="btn btn-secondary mt-8">
+                    Découvrir nos soins
+                    <mat-icon class="text-[18px]! h-[18px]! w-[18px]!">arrow_forward</mat-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LE RITUEL ============ -->
+    <section id="rituel" class="zellige-bg relative overflow-hidden bg-cocoa text-cream"
+        style="--zellige-color: var(--theme-surface-alt); --zellige-opacity: .06">
+        <div class="relative mx-auto max-w-7xl px-6 py-20 md:py-28">
+            <div class="section-head mb-16 text-cream">
+                <p class="eyebrow text-gold!">Le rituel du hammam</p>
+                <h2>Trois gestes pour une peau <span class="italic text-gold">sublimée</span></h2>
+                <div class="ornament"><i></i></div>
+            </div>
+
+            <div class="relative grid gap-6 md:grid-cols-3">
+                @for (step of ritual; track step.title; let i = $index) {
+                <div class="group relative flex flex-col items-center overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-cream/15 bg-cream/[0.04] px-8 pb-10 pt-14 text-center
+                            transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 hover:bg-cream/[0.08]">
+                    <span class="khatam-number mb-6">0{{ i + 1 }}</span>
+                    <h3 class="font-display text-3xl font-semibold">{{ step.title }}</h3>
+                    <p class="mt-2 text-xs uppercase tracking-widest text-gold">{{ step.product }}</p>
+                    <p class="mt-5 text-sm leading-relaxed text-cream/70">{{ step.text }}</p>
+
+                    <!-- Durée + astuce -->
+                    <div class="mt-6 flex w-full flex-col gap-3 border-t border-cream/15 pt-5 text-left">
+                        <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-gold">
+                            <mat-icon class="text-[16px]! h-[16px]! w-[16px]!">schedule</mat-icon>
+                            {{ step.duration }}
+                        </p>
+                        <p class="flex gap-2 text-xs leading-relaxed text-cream/60">
+                            <mat-icon class="mt-0.5 shrink-0 text-[16px]! h-[16px]! w-[16px]! text-gold">lightbulb</mat-icon>
+                            {{ step.tip }}
+                        </p>
+                    </div>
+
+                    <a routerLink="/shop" [queryParams]="{ search: step.search }"
+                        class="mt-6 inline-flex items-center gap-1 border-b border-gold pb-0.5 text-xs font-medium uppercase tracking-widest text-gold transition-all duration-300 hover:gap-2">
+                        Voir les produits <mat-icon class="text-[14px]! h-[14px]! w-[14px]!">arrow_forward</mat-icon>
+                    </a>
+                </div>
+                }
+            </div>
+
+            <!-- Les bons gestes -->
+            <div class="mt-16 rounded-3xl border border-gold/30 bg-cream/[0.04] px-6 py-10 md:px-12">
+                <div class="ornament mb-8"><i></i></div>
+                <p class="mb-8 text-center font-display text-3xl font-medium">Les petits secrets du hammam</p>
+                <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                    @for (t of ritualTips; track t.title) {
+                    <li class="flex flex-col items-center text-center">
+                        <span class="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 text-gold">
+                            <mat-icon class="text-[22px]! h-[22px]! w-[22px]!">{{ t.icon }}</mat-icon>
+                        </span>
+                        <p class="font-display text-xl font-semibold">{{ t.title }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-cream/65">{{ t.text }}</p>
+                    </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="mt-14 flex justify-center">
+                <a routerLink="/shop" class="btn btn-accent btn-lg">
+                    Composer mon rituel
+                    <mat-icon class="text-[18px]! h-[18px]! w-[18px]!">arrow_forward</mat-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COMMANDER SUR VINTED ============ -->
+    <section class="px-6 py-20 md:py-28">
+        <div
+            class="zellige-bg relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-gold/30 bg-sand px-6 py-14 text-center md:px-16 md:py-20"
+            style="--zellige-opacity: .12">
+            <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-rose/25 blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl"></div>
+
+            <div class="relative">
+                <p class="arabic mb-2 text-3xl text-gold-dark">مرحبا بكم</p>
+                <h2 class="font-display text-4xl font-medium md:text-5xl">Commandez sur Vinted</h2>
+                <p class="mx-auto mt-4 max-w-xl text-cocoa-light">
+                    Tous nos soins sont en vente sur notre boutique Vinted : paiement sécurisé,
+                    protection acheteur et suivi de livraison inclus.
+                </p>
+                <ul class="mx-auto mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-widest text-gold-dark">
+                    <li class="flex items-center gap-2"><i class="khatam text-[9px]"></i> Paiement sécurisé</li>
+                    <li class="flex items-center gap-2"><i class="khatam text-[9px]"></i> Protection acheteur</li>
+                    <li class="flex items-center gap-2"><i class="khatam text-[9px]"></i> Suivi de colis</li>
+                </ul>
+
+                <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                    <a [href]="vintedUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                        <mat-icon>storefront</mat-icon>
+                        Voir la boutique Vinted
+                    </a>
+                    <a routerLink="/shop" class="btn btn-secondary btn-lg">Parcourir le catalogue</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONSEIL / CONTACT ============ -->
+    <section class="mx-auto max-w-5xl px-6 pb-20 md:pb-28">
+        <div class="grid gap-6 md:grid-cols-2">
+            <a routerLink="/contact" fragment="contact"
+                class="group flex items-center gap-5 rounded-3xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover">
+                <span class="khatam-badge"><mat-icon class="text-[22px]! h-[22px]! w-[22px]!">mail</mat-icon></span>
+                <span>
+                    <span class="block font-display text-2xl font-semibold">Besoin d'un conseil ?</span>
+                    <span class="mt-1 block text-sm text-cocoa-light">Écrivez-nous : quel soin pour votre peau, quel rituel choisir…</span>
+                </span>
+            </a>
+            <a routerLink="/contact" fragment="faq"
+                class="group flex items-center gap-5 rounded-3xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover">
+                <span class="khatam-badge"><mat-icon class="text-[22px]! h-[22px]! w-[22px]!">help_outline</mat-icon></span>
+                <span>
+                    <span class="block font-display text-2xl font-semibold">Questions fréquentes</span>
+                    <span class="mt-1 block text-sm text-cocoa-light">Commander sur Vinted, conservation, bons gestes : les réponses.</span>
+                </span>
+            </a>
+        </div>
+    </section>
+
+</div>

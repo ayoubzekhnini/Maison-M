@@ -1,0 +1,72 @@
+<div class="flex flex-col divide-y divide-line">
+
+  <!-- Disponibilité -->
+  <fieldset class="filter-group pb-5">
+    <legend class="eyebrow">Disponibilité</legend>
+    <label class="filter-option">
+      <input type="checkbox" [checked]="filters().available" (change)="changed.emit({ available: !filters().available })">
+      <span class="flex-1">Disponibles uniquement</span>
+    </label>
+    @if (facets().promoCount > 0 || filters().promo) {
+    <label class="filter-option">
+      <input type="checkbox" [checked]="filters().promo" (change)="changed.emit({ promo: !filters().promo })">
+      <span class="flex-1">En promotion</span>
+      <span class="text-xs text-ink-muted">{{ facets().promoCount }}</span>
+    </label>
+    }
+  </fieldset>
+
+  <!-- Type de produit -->
+  @if (facets().types.length > 0) {
+  <fieldset class="filter-group py-5">
+    <legend class="eyebrow">Type de produit</legend>
+    @for (option of facets().types; track option.value) {
+    <label class="filter-option">
+      <input type="checkbox" [checked]="filters().type.includes(option.value)" (change)="toggle('type', option.value)">
+      <span class="flex-1">{{ option.label }}</span>
+      <span class="text-xs text-ink-muted">{{ option.count }}</span>
+    </label>
+    }
+  </fieldset>
+  }
+
+  <!-- Format / contenance -->
+  @if (facets().formats.length > 0) {
+  <fieldset class="filter-group py-5">
+    <legend class="eyebrow">Format</legend>
+    <div class="flex flex-wrap gap-2">
+      @for (option of facets().formats; track option.value) {
+      <button type="button" class="chip" [attr.aria-pressed]="filters().format.includes(option.value)"
+        (click)="toggle('format', option.value)">
+        {{ option.label }} <span class="chip-count">{{ option.count }}</span>
+      </button>
+      }
+    </div>
+  </fieldset>
+  }
+
+  <!-- Prix -->
+  <fieldset class="filter-group pt-5">
+    <legend class="eyebrow">Prix</legend>
+    @for (preset of pricePresets; track preset.label; let i = $index) {
+    <label class="filter-option">
+      <input type="radio" [name]="idPrefix() + '-price'" [checked]="activePreset() === i" (change)="setPreset(preset)">
+      <span class="flex-1">{{ preset.label }}</span>
+    </label>
+    }
+
+    <form class="mt-3 flex items-end gap-2" (submit)="applyRange($event, minInput.value, maxInput.value)">
+      <div class="min-w-0 flex-1">
+        <label class="field-label" [for]="idPrefix() + '-min'">Min (€)</label>
+        <input #minInput [id]="idPrefix() + '-min'" class="input input-sm px-3!" type="number" min="0" step="0.5"
+          inputmode="decimal" [value]="filters().min ?? ''" [placeholder]="'' + facets().minPrice">
+      </div>
+      <div class="min-w-0 flex-1">
+        <label class="field-label" [for]="idPrefix() + '-max'">Max (€)</label>
+        <input #maxInput [id]="idPrefix() + '-max'" class="input input-sm px-3!" type="number" min="0" step="0.5"
+          inputmode="decimal" [value]="filters().max ?? ''" [placeholder]="'' + facets().maxPrice">
+      </div>
+      <button type="submit" class="btn btn-secondary btn-sm shrink-0">OK</button>
+    </form>
+  </fieldset>
+</div>

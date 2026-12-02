@@ -1,0 +1,17 @@
+# Surcharge POUR VOTRE PC uniquement (jamais sur le serveur de production) :
+#
+#   docker compose --env-file .env.demo -f docker-compose.yml -f docker-compose.local.yml up -d --build
+#   (base seule, pour développer avec dotnet run : ajouter "db" à la fin de la commande)
+#
+# - site : http://localhost:8080
+# - PostgreSQL : 127.0.0.1:5432, base et utilisateur "maisonm" (pgAdmin, DBeaver…), uniquement depuis votre machine
+# - le cookie admin est "Secure" : Chrome/Edge/Firefox l'acceptent sur http://localhost, pas sur une autre adresse.
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+
+  web:
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"

@@ -1,0 +1,746 @@
+/* =============================================================================
+   THEME UNIQUE — LE SEUL FICHIER À MODIFIER POUR CHANGER L'IDENTITÉ VISUELLE
+   =============================================================================
+   Pour adapter l'application à un autre client, changez uniquement les valeurs
+   du bloc « :root » ci-dessous (section 1). Tout le reste (Tailwind, Angular
+   Material, boutons, champs, listes déroulantes, menus, dialogues, pagination…)
+   en dérive automatiquement. Aucun template ni composant n'a de couleur en dur.
+
+   Hors de ce fichier, seuls restent propres au client :
+     - le logo               → public/images/logo.png
+     - les polices Google    → <link> dans src/index.html (à garder alignées avec
+                               --theme-font-body / --theme-font-display)
+     - les textes / images   → templates des pages
+
+   Sommaire : 1. Variables du thème   2. Pont Tailwind   3. Pont Angular Material
+              4. Base                 5. Composants (.btn, .input, .badge…)
+   ========================================================================== */
+
+
+/* -----------------------------------------------------------------------------
+   1. VARIABLES DU THÈME  ← c'est ici que l'on personnalise
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs de marque */
+  --theme-primary: #3b2618;          /* boutons principaux, titres forts */
+  --theme-primary-hover: #8a6424;    /* survol des boutons principaux */
+  --theme-on-primary: #fbf6ee;       /* texte sur fond primary */
+  --theme-accent: #b4873a;           /* focus, icônes, mises en avant */
+  --theme-accent-strong: #8a6424;    /* liens, libellés, badges */
+  --theme-accent-soft: #f3e6c8;      /* fond des badges / sélections */
+  --theme-highlight: #d9989b;        /* touche décorative secondaire */
+
+  /* Surfaces et texte */
+  --theme-bg: #ffffff;               /* fond de page */
+  --theme-surface: #ffffff;          /* cartes, champs, menus, dialogues */
+  --theme-surface-alt: #fbf6ee;      /* fond doux (crème) */
+  --theme-surface-sand: #f1e4cf;     /* fond doux plus soutenu (sable) */
+  --theme-ink: #3b2618;              /* texte principal */
+  --theme-ink-soft: #6b5443;         /* texte secondaire */
+  --theme-ink-muted: #9a8a7d;        /* texte discret, placeholders */
+  --theme-line: #e8dfd3;             /* bordures légères */
+  --theme-line-strong: #d6c8b6;      /* bordures des boutons / champs au survol */
+
+  /* États */
+  --theme-danger: #c0392b;
+  --theme-danger-soft: #fdf1ef;
+  --theme-success: #2f7d4f;
+
+  /* Formes */
+  --theme-radius-button: 9999px;     /* 9999px = pilule · 0.75rem = arrondi doux · 0.25rem = sobre */
+  --theme-radius-field: 9999px;      /* champs de saisie et listes déroulantes */
+  --theme-radius-card: 1rem;         /* cartes, menus */
+  --theme-radius-dialog: 1.5rem;     /* fenêtres modales */
+
+  /* Dimensions des contrôles (boutons, champs, listes) */
+  --theme-control-height: 2.75rem;
+  --theme-control-height-sm: 2.25rem;
+  --theme-control-height-lg: 3.25rem;
+  --theme-control-padding-x: 1.5rem;
+  --theme-border-width: 1px;
+
+  /* Ombres */
+  --theme-shadow-hover: 0 12px 30px -10px rgb(138 100 36 / 0.55);
+  --theme-shadow-card: 0 12px 30px -12px rgb(138 100 36 / 0.35);
+  --theme-shadow-hero: 0 40px 80px -30px rgb(59 38 24 / 0.45);
+  --theme-focus-ring: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 28%, transparent);
+
+  /* Typographie */
+  --theme-font-body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --theme-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  /* Divers */
+  --theme-hero-title: #000000;       /* texte « Maison M » posé sur l'image du hero */
+  --theme-overlay: color-mix(in srgb, var(--theme-primary) 35%, transparent);
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. PONT TAILWIND — génère les classes bg-primary, text-ink, border-line, …
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-on-primary: var(--theme-on-primary);
+  --color-accent: var(--theme-accent);
+  --color-accent-strong: var(--theme-accent-strong);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-highlight: var(--theme-highlight);
+  --color-surface: var(--theme-surface);
+  --color-surface-alt: var(--theme-surface-alt);
+  --color-surface-sand: var(--theme-surface-sand);
+  --color-ink: var(--theme-ink);
+  --color-ink-soft: var(--theme-ink-soft);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-line: var(--theme-line);
+  --color-line-strong: var(--theme-line-strong);
+  --color-danger: var(--theme-danger);
+  --color-danger-soft: var(--theme-danger-soft);
+  --color-success: var(--theme-success);
+  --color-hero-title: var(--theme-hero-title);
+
+  /* Alias historiques (home, etc.) → pointent vers les mêmes variables */
+  --color-cream: var(--theme-surface-alt);
+  --color-sand: var(--theme-surface-sand);
+  --color-gold: var(--theme-accent);
+  --color-gold-dark: var(--theme-accent-strong);
+  --color-cocoa: var(--theme-primary);
+  --color-cocoa-light: var(--theme-ink-soft);
+  --color-rose: var(--theme-highlight);
+
+  --font-display: var(--theme-font-display);
+  --font-sans: var(--theme-font-body);
+
+  --shadow-glow: var(--theme-shadow-hover);
+  --shadow-card-hover: var(--theme-shadow-card);
+  --shadow-hero: var(--theme-shadow-hero);
+
+  --radius-card: var(--theme-radius-card);
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. PONT ANGULAR MATERIAL — jetons CSS lus par tous les composants Material
+      (« :root » est plus spécifique que le « html » généré par mat.theme)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette système M3 */
+  --mat-sys-primary: var(--theme-primary);
+  --mat-sys-on-primary: var(--theme-on-primary);
+  --mat-sys-primary-container: var(--theme-accent-soft);
+  --mat-sys-on-primary-container: var(--theme-ink);
+  --mat-sys-secondary: var(--theme-accent-strong);
+  --mat-sys-on-secondary: var(--theme-on-primary);
+  --mat-sys-secondary-container: var(--theme-accent-soft);
+  --mat-sys-on-secondary-container: var(--theme-ink);
+  --mat-sys-tertiary: var(--theme-accent);
+  --mat-sys-on-tertiary: var(--theme-on-primary);
+  --mat-sys-tertiary-container: var(--theme-surface-sand);
+  --mat-sys-on-tertiary-container: var(--theme-ink);
+  --mat-sys-surface-tint: var(--theme-accent-strong);
+  --mat-sys-background: var(--theme-bg);
+  --mat-sys-on-background: var(--theme-ink);
+  --mat-sys-surface: var(--theme-surface);
+  --mat-sys-surface-bright: var(--theme-surface);
+  --mat-sys-surface-dim: var(--theme-surface-alt);
+  --mat-sys-surface-container-lowest: var(--theme-surface);
+  --mat-sys-surface-container-low: var(--theme-surface);
+  --mat-sys-surface-container: var(--theme-surface);
+  --mat-sys-surface-container-high: var(--theme-surface);
+  --mat-sys-surface-container-highest: var(--theme-surface-alt);
+  --mat-sys-surface-variant: var(--theme-surface-alt);
+  --mat-sys-on-surface: var(--theme-ink);
+  --mat-sys-on-surface-variant: var(--theme-ink-soft);
+  --mat-sys-outline: var(--theme-line-strong);
+  --mat-sys-outline-variant: var(--theme-line);
+  --mat-sys-error: var(--theme-danger);
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-error-container: var(--theme-danger-soft);
+  --mat-sys-on-error-container: var(--theme-danger);
+
+  /* Boutons (remplis, contours, texte, tonals) */
+  --mat-button-filled-container-color: var(--theme-primary);
+  --mat-button-filled-label-text-color: var(--theme-on-primary);
+  --mat-button-filled-container-shape: var(--theme-radius-button);
+  --mat-button-filled-container-height: var(--theme-control-height);
+  --mat-button-filled-horizontal-padding: var(--theme-control-padding-x);
+  --mat-button-outlined-container-shape: var(--theme-radius-button);
+  --mat-button-outlined-container-height: var(--theme-control-height);
+  --mat-button-outlined-horizontal-padding: var(--theme-control-padding-x);
+  --mat-button-outlined-label-text-color: var(--theme-ink);
+  --mat-button-outlined-outline-color: var(--theme-line-strong);
+  --mat-button-outlined-outline-width: var(--theme-border-width);
+  --mat-button-outlined-state-layer-color: var(--theme-accent);
+  --mat-button-text-container-shape: var(--theme-radius-button);
+  --mat-button-text-container-height: var(--theme-control-height);
+  --mat-button-text-label-text-color: var(--theme-ink-soft);
+  --mat-button-text-state-layer-color: var(--theme-accent);
+  --mat-button-text-ripple-color: color-mix(in srgb, var(--theme-accent) 15%, transparent);
+  --mat-button-tonal-container-shape: var(--theme-radius-button);
+  --mat-button-tonal-container-height: var(--theme-control-height);
+  --mat-button-tonal-container-color: var(--theme-accent-soft);
+  --mat-button-tonal-label-text-color: var(--theme-ink);
+  --mat-button-protected-container-shape: var(--theme-radius-button);
+  --mat-icon-button-icon-color: var(--theme-ink);
+  --mat-icon-button-state-layer-color: var(--theme-accent);
+  --mat-fab-container-color: var(--theme-primary);
+  --mat-fab-foreground-color: var(--theme-on-primary);
+
+  /* Champs de saisie (mat-form-field) et listes déroulantes (mat-select) */
+  --mat-form-field-container-height: var(--theme-control-height);
+  --mat-form-field-container-vertical-padding: 0.625rem;
+  /* Borné à la demi-hauteur : Material calcule la largeur du contour à partir de ce rayon (9999px casserait le champ) */
+  --mat-form-field-outlined-container-shape: min(var(--theme-radius-field), calc(var(--theme-control-height) / 2));
+  --mat-form-field-outlined-outline-width: var(--theme-border-width);
+  --mat-form-field-outlined-focus-outline-width: 2px;
+  --mat-form-field-outlined-outline-color: var(--theme-line);
+  --mat-form-field-outlined-hover-outline-color: var(--theme-line-strong);
+  --mat-form-field-outlined-focus-outline-color: var(--theme-accent);
+  --mat-form-field-outlined-error-outline-color: var(--theme-danger);
+  --mat-form-field-outlined-error-hover-outline-color: var(--theme-danger);
+  --mat-form-field-outlined-error-focus-outline-color: var(--theme-danger);
+  --mat-form-field-outlined-input-text-color: var(--theme-ink);
+  --mat-form-field-outlined-input-text-placeholder-color: var(--theme-ink-muted);
+  --mat-form-field-outlined-caret-color: var(--theme-accent);
+  --mat-form-field-outlined-label-text-color: var(--theme-ink-soft);
+  --mat-form-field-outlined-focus-label-text-color: var(--theme-accent-strong);
+  --mat-form-field-outlined-hover-label-text-color: var(--theme-ink);
+  --mat-form-field-error-text-color: var(--theme-danger);
+  --mat-select-panel-background-color: var(--theme-surface);
+  --mat-select-enabled-trigger-text-color: var(--theme-ink);
+  --mat-select-focused-arrow-color: var(--theme-accent-strong);
+
+  /* Menus, listes d'options, dialogues, pagination, badges, loader */
+  --mat-menu-container-shape: var(--theme-radius-card);
+  --mat-menu-container-color: var(--theme-surface);
+  --mat-autocomplete-container-shape: var(--theme-radius-card);
+  --mat-select-container-shape: var(--theme-radius-card);
+  --mat-dialog-container-shape: var(--theme-radius-dialog);
+  --mat-dialog-container-color: var(--theme-surface);
+  --mat-dialog-subhead-color: var(--theme-ink);
+  --mat-dialog-supporting-text-color: var(--theme-ink-soft);
+  --mat-divider-color: var(--theme-line);
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-container-text-color: var(--theme-ink-soft);
+  --mat-badge-background-color: var(--theme-accent-strong);
+  --mat-badge-text-color: var(--theme-on-primary);
+  --mat-progress-spinner-active-indicator-color: var(--theme-accent);
+  --mat-card-elevated-container-shape: var(--theme-radius-card);
+  --mat-card-elevated-container-color: var(--theme-surface);
+  --mat-snack-bar-container-shape: var(--theme-radius-card);
+}
+
+/* Survol des boutons principaux (non pilotable par un seul jeton) */
+.mat-mdc-unelevated-button:not(:disabled):hover {
+  --mat-button-filled-container-color: var(--theme-primary-hover);
+  box-shadow: var(--theme-shadow-hover);
+}
+
+/* Boutons contour : survol doré, comme les boutons .btn-secondary */
+.mat-mdc-outlined-button:not(:disabled):hover {
+  --mat-button-outlined-outline-color: var(--theme-accent);
+  --mat-button-outlined-label-text-color: var(--theme-accent-strong);
+}
+
+/* Boutons Material : pas de majuscules forcées, graisse homogène */
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-raised-button {
+  --mat-button-filled-label-text-weight: 500;
+  --mat-button-outlined-label-text-weight: 500;
+  --mat-button-text-label-text-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+
+/* -----------------------------------------------------------------------------
+   4. BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  body {
+    background: var(--theme-bg);
+    color: var(--theme-ink);
+    font-family: var(--theme-font-body);
+  }
+
+  ::selection {
+    background: var(--theme-accent-soft);
+    color: var(--theme-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. COMPOSANTS — pour les éléments HTML natifs (même rendu que Material)
+      <button class="btn btn-primary">  <input class="input">  <span class="badge">
+   -------------------------------------------------------------------------- */
+@layer components {
+
+  /* ---- Boutons ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--theme-control-height);
+    padding-inline: var(--theme-control-padding-x);
+    border: var(--theme-border-width) solid transparent;
+    border-radius: var(--theme-radius-button);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s,
+      box-shadow 0.25s, transform 0.15s, opacity 0.25s;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--theme-primary-hover);
+    box-shadow: var(--theme-shadow-hover);
+  }
+
+  .btn-accent {
+    background: var(--theme-accent);
+    color: var(--theme-primary);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background: var(--theme-surface-alt);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border-color: var(--theme-line-strong);
+    color: var(--theme-ink);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--theme-accent);
+    color: var(--theme-accent-strong);
+    background: var(--theme-surface-alt);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--theme-ink-soft);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--theme-surface-alt);
+    color: var(--theme-ink);
+  }
+
+  .btn-sm {
+    height: var(--theme-control-height-sm);
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .btn-lg {
+    height: var(--theme-control-height-lg);
+    padding-inline: 2rem;
+  }
+
+  .input-sm {
+    height: var(--theme-control-height-sm);
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .input-lg {
+    height: var(--theme-control-height-lg);
+    padding-inline: 1.5rem;
+  }
+
+  .btn-icon {
+    width: var(--theme-control-height);
+    padding-inline: 0;
+  }
+
+  .btn-icon.btn-sm {
+    width: var(--theme-control-height-sm);
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  /* ---- Champs de saisie et listes déroulantes natives ---- */
+  .input,
+  .select {
+    display: block;
+    width: 100%;
+    height: var(--theme-control-height);
+    padding-inline: 1.25rem;
+    border: var(--theme-border-width) solid var(--theme-line);
+    border-radius: var(--theme-radius-field);
+    background-color: var(--theme-surface);
+    color: var(--theme-ink);
+    font-family: inherit;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input::placeholder {
+    color: var(--theme-ink-muted);
+  }
+
+  .input:hover:not(:disabled),
+  .select:hover:not(:disabled) {
+    border-color: var(--theme-line-strong);
+  }
+
+  .input:focus,
+  .select:focus {
+    border-color: var(--theme-accent);
+    box-shadow: var(--theme-focus-ring);
+  }
+
+  .input:disabled,
+  .select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .input.ng-invalid.ng-touched {
+    border-color: var(--theme-danger);
+  }
+
+  .select {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a8a7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.1rem;
+  }
+
+  .field-label {
+    display: block;
+    margin: 0 0 0.375rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--theme-ink-soft);
+  }
+
+  /* ---- Pastilles, cartes, liens, navigation ---- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-strong);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: var(--theme-surface);
+    border: var(--theme-border-width) solid var(--theme-line);
+    border-radius: var(--theme-radius-card);
+  }
+
+  .link {
+    color: var(--theme-accent-strong);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .link:hover {
+    color: var(--theme-primary);
+  }
+
+  .alert-danger {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    padding: 0.875rem;
+    border: 1px solid color-mix(in srgb, var(--theme-danger) 25%, transparent);
+    border-radius: var(--theme-radius-card);
+    background: var(--theme-danger-soft);
+    color: var(--theme-danger);
+    font-size: 0.75rem;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. TOUCHE MAROCAINE — motifs zellige, arches, étoile khatam, séparateurs
+      Toutes les couleurs viennent des variables du thème (section 1).
+      Classes : .zellige-bg  .zellige  .arch  .arch-frame  .khatam  .ornament
+                .trim-zellige  .eyebrow  .section-head  .page-hero  .arabic
+   -------------------------------------------------------------------------- */
+:root {
+  --theme-font-arabic: "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
+
+  /* Tuile zellige : étoile à 8 branches (deux carrés), rosace centrale, étoiles d'angle */
+  --zellige-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5.5'/%3E%3Cpath d='M0 0l10 10M64 0L54 10M0 64l10-10M64 64L54 54'/%3E%3Cpath d='M32 0v8M32 56v8M0 32h8M56 32h8'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Frise : petits losanges alternés */
+  --zellige-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M6 0l6 5-6 5-6-5zM18 0l6 5-6 5-6-5z' fill='%23000' fill-opacity='.55'/%3E%3Cpath d='M12 2.2l2.8 2.8-2.8 2.8-2.8-2.8z' fill='%23000'/%3E%3C/svg%3E");
+
+  /* Étoile khatam à 8 branches */
+  --khatam: polygon(50% 0, 61% 25%, 85% 15%, 75% 39%, 100% 50%, 75% 61%, 85% 85%, 61% 75%, 50% 100%, 39% 75%, 15% 85%, 25% 61%, 0 50%, 25% 39%, 15% 15%, 39% 25%);
+}
+
+@layer components {
+
+  /* Fond zellige discret posé derrière le contenu d'une section.
+     Couleur : --zellige-color (accent par défaut) · intensité : --zellige-opacity */
+  .zellige-bg {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .zellige-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--zellige-color, var(--theme-accent));
+    opacity: var(--zellige-opacity, 0.09);
+    -webkit-mask-image: var(--zellige-tile);
+    mask-image: var(--zellige-tile);
+    -webkit-mask-size: 64px 64px;
+    mask-size: 64px 64px;
+  }
+
+  /* Même motif, en élément à part (couleur = currentColor) */
+  .zellige {
+    background-color: currentColor;
+    -webkit-mask-image: var(--zellige-tile);
+    mask-image: var(--zellige-tile);
+    -webkit-mask-size: 64px 64px;
+    mask-size: 64px 64px;
+  }
+
+  /* Frise horizontale de losanges (haut de footer, sous la barre de navigation…) */
+  .trim-zellige {
+    height: 10px;
+    background: var(--theme-accent);
+    -webkit-mask-image: var(--zellige-band);
+    mask-image: var(--zellige-band);
+    -webkit-mask-size: 24px 10px;
+    mask-size: 24px 10px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+  }
+
+  /* Étoile khatam utilisable comme puce ou séparateur */
+  .khatam {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    background: currentColor;
+    clip-path: var(--khatam);
+    flex-shrink: 0;
+  }
+
+  /* Arche (porte marocaine) : dôme arrondi en haut */
+  .arch {
+    border-radius: 999px 999px 0 0;
+  }
+
+  .arch-soft {
+    border-radius: 50% 50% 0.75rem 0.75rem / 32% 32% 0.75rem 0.75rem;
+  }
+
+  /* Double cadre doré autour d'une arche */
+  .arch-frame {
+    position: relative;
+  }
+
+  .arch-frame::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem;
+    border: 1px solid color-mix(in srgb, var(--theme-accent) 55%, transparent);
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+    transition: inset 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s;
+  }
+
+  .arch-frame:hover::before {
+    inset: -1rem;
+    border-color: var(--theme-accent);
+  }
+
+  /* Séparateur ornemental : ── ✦ ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    color: var(--theme-accent);
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    width: 3.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+  }
+
+  .ornament::after {
+    transform: scaleX(-1);
+  }
+
+  .ornament > i {
+    width: 0.8rem;
+    height: 0.8rem;
+    background: currentColor;
+    clip-path: var(--khatam);
+  }
+
+  .ornament-left {
+    justify-content: flex-start;
+  }
+
+  .ornament-left::before {
+    display: none;
+  }
+
+  /* Sur-titre de section */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--theme-accent-strong);
+  }
+
+  /* En-tête de section centré : sur-titre + titre + ornement */
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .section-head h2 {
+    font-family: var(--theme-font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  /* Bandeau de titre des pages intérieures (boutique, panier, commande…) */
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-inline: calc(50% - 50vw);
+    margin-top: -1rem;
+    padding: 2.75rem 1.5rem 2.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--theme-surface-alt), var(--theme-bg));
+    border-bottom: 1px solid var(--theme-line);
+  }
+
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--theme-accent);
+    opacity: 0.1;
+    -webkit-mask-image: var(--zellige-tile);
+    mask-image: var(--zellige-tile);
+    -webkit-mask-size: 64px 64px;
+    mask-size: 64px 64px;
+    -webkit-mask-position: center top;
+    mask-position: center top;
+    -webkit-mask-composite: source-over;
+  }
+
+  .page-hero h1 {
+    font-family: var(--theme-font-display);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--theme-ink);
+  }
+
+  .page-hero p {
+    margin: 0.5rem auto 0;
+    max-width: 36rem;
+    color: var(--theme-ink-soft);
+  }
+
+  /* Texte arabe décoratif */
+  .arabic {
+    font-family: var(--theme-font-arabic);
+    letter-spacing: 0;
+    direction: rtl;
+  }
+
+  /* Carte avec liseré d'angle doré au survol */
+  .card-hover {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--theme-accent) 55%, transparent);
+    box-shadow: var(--theme-shadow-card);
+  }
+
+  /* Titres de page (hors bandeau) */
+  .h-display {
+    font-family: var(--theme-font-display);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+}
+
+/* Typographie : titres en Cormorant dans toute l'application */
+@layer base {
+  h1, h2 {
+    font-family: var(--theme-font-display);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+

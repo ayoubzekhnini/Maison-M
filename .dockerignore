@@ -1,0 +1,15 @@
+# Le contexte de build de l'API est la racine du projet : on exclut tout ce qui n'est pas du code .NET
+client
+design-sources
+deploy
+sauvegardes
+docs
+.git
+.vscode
+.claude
+.env
+**/bin
+**/obj
+**/node_modules
+API/wwwroot/images/products/uploads
+*.md

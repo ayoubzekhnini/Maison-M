@@ -1,0 +1,98 @@
+:host {
+  display: block;
+}
+
+// La page d'accueil sort du conteneur max-w-7xl de app.html pour occuper toute la largeur
+.home-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -1rem; // colle le hero sous la nav fixe
+}
+
+// Léger halo clair pour garder « Maison M » lisible en noir sur les zones sombres de l'image
+.hero-title {
+  text-shadow: 0 1px 14px rgb(255 255 255 / 0.55);
+}
+
+// Pastille en étoile khatam (réassurance)
+.khatam-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  color: var(--theme-accent-strong);
+  background: var(--theme-accent-soft);
+  clip-path: var(--khatam);
+}
+
+// Numéro d'étape dans une étoile khatam bordée d'or
+.khatam-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  font-family: var(--theme-font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--theme-primary);
+  background: var(--theme-accent);
+  clip-path: var(--khatam);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .khatam-number {
+  transform: scale(1.1);
+
+}
+
+// Bandeau défilant
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2rem;
+  padding-right: 2rem;
+  margin: 0;
+  list-style: none;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fade-delay {
+  animation-delay: 0.15s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+  .marquee { animation: none; }
+  .group:hover .khatam-number { transform: none; }
+}

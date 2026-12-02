@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+
+// Base Angular Material (typographie, densité, palette technique).
+// NE PAS modifier les couleurs ici : elles sont toutes pilotées par src/theme.css.
+html {
+  @include mat.theme((color: (primary: mat.$orange-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      density: 0,
+    ));
+}

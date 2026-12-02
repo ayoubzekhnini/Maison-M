@@ -1,0 +1,119 @@
+@if (product(); as p) {
+<section class="py-8">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Fil d'Ariane -->
+    <nav class="mb-8 flex items-center gap-2 text-xs text-ink-muted" aria-label="Fil d'Ariane">
+      <a routerLink="/" class="hover:text-accent-strong transition-colors">Accueil</a>
+      <i class="khatam text-accent text-[7px]"></i>
+      <a routerLink="/shop" class="hover:text-accent-strong transition-colors">Boutique</a>
+      <i class="khatam text-accent text-[7px]"></i>
+      <span class="text-ink-soft truncate">{{ p.name }}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+
+      <!-- Galerie -->
+      <div class="flex flex-col gap-4">
+        <!-- Cadre 3:4 (format des photos), fond blanc : on voit l'image en entier -->
+        <div class="mx-auto w-full max-w-md">
+          <div
+            class="relative aspect-[3/4] rounded-3xl border border-line bg-white overflow-hidden flex items-center justify-center shadow-card-hover">
+            @if (p.isSoldOut) {
+            <span class="badge absolute top-4 left-4 z-10 bg-ink! text-white!">Épuisé</span>
+            } @else if (p.isOnSale) {
+            <span class="badge absolute top-4 left-4 z-10 bg-danger! text-white! text-xs!">Promo -{{ p.discountPercentage | number: '1.0-2' }} %</span>
+            }
+            @if (selectedImageUrl()) {
+            <img class="w-full h-full object-contain" [src]="selectedImageUrl()" [alt]="p.name" width="750" height="1000"
+              fetchpriority="high" />
+            }
+          </div>
+        </div>
+
+        <!-- Miniatures : une par image du produit -->
+        @if (p.images.length > 1) {
+        <div class="flex flex-wrap justify-center gap-3 mt-3">
+          @for (img of p.images; track img.id) {
+          <button type="button" (click)="selectedImageUrl.set(img.url)"
+            class="w-16 h-20 rounded-lg border-2 bg-white overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
+            [class.border-accent]="img.url === selectedImageUrl()" [class.border-line]="img.url !== selectedImageUrl()"
+            [attr.aria-label]="'Image ' + ($index + 1)" [attr.aria-pressed]="img.url === selectedImageUrl()">
+            <img class="w-full h-full object-contain" [src]="img.url" alt="" width="64" height="80" loading="lazy" />
+          </button>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Infos produit -->
+      <div class="flex flex-col pt-1">
+
+        <p class="eyebrow mb-3">{{ p.productType }}@if (p.format) { · {{ p.format }} }</p>
+        <h1 class="font-display text-4xl md:text-5xl font-medium text-ink leading-[1.05] mb-4">{{ p.name }}</h1>
+        <div class="ornament ornament-left"><i></i></div>
+
+        <app-price class="mt-6 mb-1 block" [product]="p" [large]="true" />
+        @if (p.isOnSale && p.discountEndsAt) {
+        <p class="mb-1 text-sm font-medium text-danger">Offre valable jusqu'au {{ p.discountEndsAt | date: 'd MMMM à HH:mm' }}</p>
+        }
+        <p class="text-xs text-ink-muted mb-6">Prix indicatif · le paiement et la livraison se font sur Vinted</p>
+
+        <!-- Catégories : chacune ouvre la boutique filtrée -->
+        <ul class="mb-5 flex flex-wrap gap-2" aria-label="Catégories">
+          @for (c of p.categories; track c.id) {
+          <li><a class="chip" routerLink="/shop" [queryParams]="{ category: c.slug }">{{ c.name }}</a></li>
+          }
+        </ul>
+
+        <!-- Disponibilité -->
+        <p class="mb-6 flex items-center gap-2 text-sm" [class.text-danger]="p.isSoldOut" [class.text-success]="!p.isSoldOut">
+          <span class="inline-block h-2 w-2 rounded-full bg-current"></span>
+          {{ p.isSoldOut ? 'Épuisé' : 'Disponible sur Vinted' }}
+        </p>
+
+        <!-- Achat : sur Vinted -->
+        <div class="flex flex-col gap-3 mb-8">
+          @if (p.isSoldOut) {
+          <a [href]="profileUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg w-full">
+            <mat-icon>storefront</mat-icon>
+            Découvrir nos autres articles sur Vinted
+          </a>
+          } @else {
+          <a [href]="vintedUrl()" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg w-full">
+            <mat-icon>shopping_bag</mat-icon>
+            {{ hasOwnListing() ? 'Acheter sur Vinted' : 'Commander sur Vinted' }}
+          </a>
+          <p class="text-xs text-ink-muted text-center">
+            Paiement sécurisé et protection acheteur Vinted. S'ouvre dans un nouvel onglet.
+          </p>
+          }
+        </div>
+
+        <!-- Garanties -->
+        <div class="grid grid-cols-3 gap-3 mb-8 text-center">
+          <div class="flex flex-col items-center gap-1.5 rounded-card border border-line bg-surface-alt/60 px-2 py-3">
+            <mat-icon class="text-accent text-[22px]!">eco</mat-icon>
+            <span class="text-[11px] text-ink-soft leading-tight">100 % naturel</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-card border border-line bg-surface-alt/60 px-2 py-3">
+            <mat-icon class="text-accent text-[22px]!">public</mat-icon>
+            <span class="text-[11px] text-ink-soft leading-tight">Fabriqué au Maroc</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-card border border-line bg-surface-alt/60 px-2 py-3">
+            <mat-icon class="text-accent text-[22px]!">spa</mat-icon>
+            <span class="text-[11px] text-ink-soft leading-tight">Rituel hammam</span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="border-t border-line pt-6">
+          <p class="eyebrow mb-3">Description</p>
+          <p class="text-sm text-ink-soft leading-relaxed whitespace-pre-line">{{ p.description }}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+}

@@ -1,0 +1,221 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="flex h-full max-h-[100dvh] flex-col sm:max-h-[90vh]">
+  <div class="flex items-center justify-between px-6 pt-5 pb-3">
+    <h2 class="text-lg font-medium text-ink">{{ isEdit ? 'Modifier le produit' : 'Nouveau produit' }}</h2>
+    <button type="button" class="btn btn-ghost btn-icon btn-sm" (click)="cancel()" aria-label="Fermer">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-6 overflow-y-auto px-4 pb-2 sm:px-6">
+
+    <!-- ===================== Informations ===================== -->
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label class="field-label" for="p-name">Nom</label>
+        <input id="p-name" class="input" formControlName="name" maxlength="100" placeholder="Ex : Huile d'argan 100 ml">
+        @if (hasError('name')) { <p class="mt-1 text-xs text-danger">Entre 2 et 100 caractères.</p> }
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="field-label" for="p-desc">Description</label>
+        <textarea id="p-desc" class="input min-h-28 rounded-2xl! py-2" formControlName="description" maxlength="5000"></textarea>
+        @if (hasError('description')) { <p class="mt-1 text-xs text-danger">Entre 10 et 5000 caractères.</p> }
+      </div>
+
+      <div>
+        <label class="field-label" for="p-price">Prix (€)</label>
+        <input id="p-price" class="input" type="number" min="0.01" step="0.01" formControlName="price">
+        @if (hasError('price')) { <p class="mt-1 text-xs text-danger">Prix supérieur à 0.</p> }
+        <p class="mt-1 text-xs text-ink-muted">À garder identique à votre annonce Vinted.</p>
+      </div>
+
+      <div>
+        <label class="field-label" for="p-vinted">Lien de l'annonce Vinted (facultatif)</label>
+        <input id="p-vinted" class="input" type="url" formControlName="vintedUrl" maxlength="500"
+          placeholder="https://www.vinted.fr/items/…" autocomplete="off">
+        @if (hasError('vintedUrl')) { <p class="mt-1 text-xs text-danger">Lien https vers vinted.fr uniquement.</p> }
+        <p class="mt-1 text-xs text-ink-muted">Vide : le bouton mènera vers votre profil Vinted.</p>
+      </div>
+
+      <fieldset class="sm:col-span-2">
+        <legend class="field-label">Catégories (une ou plusieurs)</legend>
+        <div class="flex flex-wrap gap-2">
+          @for (c of categories(); track c.id) {
+          <button type="button" class="chip chip-lg" [attr.aria-pressed]="hasCategory(c.id)" (click)="toggleCategory(c.id)">
+            @if (hasCategory(c.id)) { <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">check</mat-icon> }
+            {{ c.name }}
+          </button>
+          }
+        </div>
+        @if (hasError('categoryIds')) { <p class="mt-1 text-xs text-danger">Choisissez au moins une catégorie.</p> }
+      </fieldset>
+
+      <div>
+        <span class="field-label">Type</span>
+        <app-select label="Type de produit" formControlName="productTypeId" [options]="typeOptions()"
+          [invalid]="hasError('productTypeId')" />
+        @if (hasError('productTypeId')) { <p class="mt-1 text-xs text-danger">Type obligatoire.</p> }
+        @if (isBundle()) {
+        <p class="mt-1 text-xs text-ink-muted">Coffret : listez son contenu dans la description. Il apparaîtra dans « Nos coffrets ».</p>
+        } @else {
+        <p class="mt-1 text-xs text-ink-muted">Pour un coffret ou un lot, choisissez « Coffret ».</p>
+        }
+      </div>
+
+      <div>
+        <label class="field-label" for="p-format">Format / contenance (facultatif)</label>
+        <input id="p-format" class="input" formControlName="format" maxlength="30" placeholder="Ex : 60 ml, 100 g"
+          autocomplete="off">
+        <p class="mt-1 text-xs text-ink-muted">Sert au filtre « Format » de la boutique.</p>
+        @if (knownFormats().length > 0) {
+        <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Formats déjà utilisés">
+          @for (f of knownFormats(); track f) {
+          <button type="button" class="chip" [attr.aria-pressed]="form.controls.format.value === f"
+            (click)="form.controls.format.setValue(f)">{{ f }}</button>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:gap-6">
+        <label class="flex items-center gap-2 text-sm text-ink">
+          <input type="checkbox" formControlName="isActive">
+          Visible dans la boutique
+        </label>
+        <label class="flex items-center gap-2 text-sm text-ink">
+          <input type="checkbox" formControlName="isSoldOut">
+          Épuisé / vendu
+        </label>
+      </div>
+    </section>
+
+    <!-- ===================== Promotion ===================== -->
+    <section class="rounded-2xl border border-line p-4">
+      <label class="flex items-center gap-2 text-sm font-medium text-ink">
+        <input type="checkbox" formControlName="hasDiscount">
+        Mettre ce produit en promotion
+      </label>
+
+      @if (form.controls.hasDiscount.value) {
+      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label class="field-label" for="p-disc">Réduction (%)</label>
+          <input id="p-disc" class="input" type="number" min="1" max="90" step="1" formControlName="discountPercentage">
+        </div>
+        <div>
+          <label class="field-label" for="p-start">Début (facultatif)</label>
+          <input id="p-start" class="input" type="datetime-local" formControlName="discountStartsAt">
+        </div>
+        <div>
+          <label class="field-label" for="p-end">Fin (facultatif)</label>
+          <input id="p-end" class="input" type="datetime-local" formControlName="discountEndsAt">
+        </div>
+      </div>
+
+      @if (form.hasError('discountPercentage') && form.controls.discountPercentage.touched) {
+      <p class="mt-2 text-xs text-danger">La réduction doit être comprise entre 1 % et 90 %.</p>
+      }
+      @if (form.hasError('discountPeriod')) {
+      <p class="mt-2 text-xs text-danger">La fin doit être après le début.</p>
+      }
+      @if (previewPrice() !== null) {
+      <p class="mt-3 text-sm text-ink-soft">
+        Prix affiché pendant la promotion :
+        <span class="font-semibold text-danger">{{ previewPrice() | currency }}</span>
+        <s class="ml-1 text-ink-muted">{{ form.controls.price.value | currency }}</s>
+      </p>
+      }
+      <p class="mt-1 text-xs text-ink-muted">Sans dates : immédiate et sans limite. Pensez à ajuster aussi le prix sur Vinted.</p>
+      }
+    </section>
+
+    <!-- ===================== Images ===================== -->
+    <section>
+      <div class="mb-2 flex items-center justify-between">
+        <span class="field-label mb-0!">Images ({{ imageCount() }}/{{ maxImages }})</span>
+        <label class="btn btn-secondary btn-sm cursor-pointer"
+          [class.pointer-events-none]="imageCount() >= maxImages || imageBusy() || isProcessing()"
+          [class.opacity-50]="imageCount() >= maxImages || imageBusy() || isProcessing()">
+          <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">add_photo_alternate</mat-icon>
+          Ajouter des images
+          <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" multiple
+            (change)="onFilesSelected($event)" [disabled]="imageCount() >= maxImages || imageBusy() || isProcessing()">
+        </label>
+      </div>
+      <p class="mb-3 text-xs text-ink-muted">
+        JPEG, PNG ou WebP · réduites automatiquement avant l'envoi · étoile = image principale
+        @if (isEdit) { · <strong>les actions sur les images sont enregistrées immédiatement</strong> }
+      </p>
+
+      <div class="grid grid-cols-3 gap-3 sm:grid-cols-4" [class.opacity-60]="imageBusy()">
+        @if (isEdit) {
+        <!-- Modification : images déjà enregistrées -->
+        @for (img of product()?.images ?? []; track img.id; let i = $index; let first = $first; let last = $last) {
+        <div class="relative aspect-[3/4] overflow-hidden rounded-xl border-2 bg-white"
+          [class.border-accent]="img.isMain" [class.border-line]="!img.isMain">
+          <img [src]="img.url" [alt]="'Image ' + (i + 1)" class="h-full w-full object-contain">
+
+          <button type="button" class="absolute left-1 top-1 rounded-full bg-white/90 p-1 shadow" [disabled]="imageBusy()"
+            (click)="setMainExisting(img)" [attr.aria-label]="'Image ' + (i + 1) + ' principale'">
+            <mat-icon class="text-[18px]! w-[18px]! h-[18px]! text-accent">{{ img.isMain ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+          <button type="button" class="absolute right-1 top-1 rounded-full bg-white/90 p-1 shadow" [disabled]="imageBusy()"
+            (click)="deleteExisting(img)" [attr.aria-label]="'Supprimer l’image ' + (i + 1)">
+            <mat-icon class="text-[18px]! w-[18px]! h-[18px]! text-danger">delete</mat-icon>
+          </button>
+          <div class="absolute bottom-1 right-1 flex gap-1">
+            <button type="button" class="rounded-full bg-white/90 p-0.5 shadow disabled:opacity-30"
+              [disabled]="first || imageBusy()" (click)="moveExisting(i, -1)" aria-label="Déplacer vers la gauche">
+              <mat-icon class="text-[16px]! w-[16px]! h-[16px]!">chevron_left</mat-icon>
+            </button>
+            <button type="button" class="rounded-full bg-white/90 p-0.5 shadow disabled:opacity-30"
+              [disabled]="last || imageBusy()" (click)="moveExisting(i, 1)" aria-label="Déplacer vers la droite">
+              <mat-icon class="text-[16px]! w-[16px]! h-[16px]!">chevron_right</mat-icon>
+            </button>
+          </div>
+          @if (img.isMain) { <span class="badge absolute bottom-1 left-1 text-[10px]!">Principale</span> }
+        </div>
+        }
+        } @else {
+        <!-- Création : fichiers choisis, pas encore envoyés -->
+        @for (img of newImages(); track img.previewUrl; let i = $index) {
+        <div class="relative aspect-[3/4] overflow-hidden rounded-xl border-2 bg-white"
+          [class.border-accent]="i === mainImageIndex()" [class.border-line]="i !== mainImageIndex()">
+          <img [src]="img.previewUrl" [alt]="img.file.name" class="h-full w-full object-contain">
+          <button type="button" class="absolute left-1 top-1 rounded-full bg-white/90 p-1 shadow"
+            (click)="setMainNew(i)" [attr.aria-label]="'Définir ' + img.file.name + ' comme image principale'">
+            <mat-icon class="text-[18px]! w-[18px]! h-[18px]! text-accent">{{ i === mainImageIndex() ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+          <button type="button" class="absolute right-1 top-1 rounded-full bg-white/90 p-1 shadow"
+            (click)="removeNew(i)" [attr.aria-label]="'Retirer ' + img.file.name">
+            <mat-icon class="text-[18px]! w-[18px]! h-[18px]! text-danger">delete</mat-icon>
+          </button>
+          @if (i === mainImageIndex()) { <span class="badge absolute bottom-1 left-1 text-[10px]!">Principale</span> }
+        </div>
+        }
+        }
+      </div>
+
+      @for (e of imageErrors(); track e) { <p class="mt-2 text-xs text-danger">{{ e }}</p> }
+    </section>
+
+    @if (serverErrors().length > 0) {
+    <div class="alert-danger">
+      <mat-icon class="text-[18px]! shrink-0 mt-0.5">error_outline</mat-icon>
+      <div class="flex flex-col gap-2">
+        @for (e of serverErrors(); track e) { <p>{{ e }}</p> }
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="flex justify-end gap-2 border-t border-line px-6 py-4">
+    <button type="button" class="btn btn-ghost" (click)="cancel()" [disabled]="isSubmitting()">
+      {{ isEdit ? 'Fermer' : 'Annuler' }}
+    </button>
+    <button type="submit" mat-flat-button [disabled]="isSubmitting() || imageBusy() || isProcessing()">
+      @if (isSubmitting()) { <mat-spinner diameter="18"></mat-spinner> } @else { <mat-icon>check</mat-icon> }
+      {{ isEdit ? 'Enregistrer' : 'Créer le produit' }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,27 @@
+# Build
+bin/
+obj/
+dist/
+.angular/
+node_modules/
+*.lscache
+
+# Secrets / configuration locale — ne jamais versionner
+.env
+appsettings.*.local.json
+appsettings.Production.json
+secrets.json
+*.pfx
+*.pem
+*.key
+
+# Sauvegardes du serveur
+sauvegardes/
+
+# IDE
+.vs/
+*.user
+
+# Images envoyées par l'admin (données, pas du code) et clés de session
+API/wwwroot/images/products/uploads/
+API/keys/

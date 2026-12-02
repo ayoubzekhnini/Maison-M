@@ -1,0 +1,41 @@
+# Production : ajoute Caddy, qui obtient et renouvelle automatiquement le certificat HTTPS.
+#
+#   1. Le nom de domaine doit pointer (DNS) vers le serveur ; ports 80 et 443 ouverts.
+#   2. Remplir .env (DOMAIN, SITE_URL et les secrets).
+#   3. docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  api:
+    environment:
+      # L'API n'accepte que les requêtes destinées à votre domaine
+      AllowedHosts: ${DOMAIN:?DOMAIN manquant dans .env}
+      Site__PublicUrl: ${SITE_URL:?SITE_URL manquant dans .env}
+
+  web:
+    ports: !reset []   # plus d'accès direct : tout passe par Caddy en HTTPS
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN manquant dans .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data       # certificats : à conserver
+      - caddy-config:/config
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy-data:
+  caddy-config:

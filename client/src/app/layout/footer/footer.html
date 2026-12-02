@@ -1,0 +1,79 @@
+<footer class="relative mt-16 bg-primary text-on-primary">
+  <!-- Frise zellige en haut du pied de page -->
+  <div class="trim-zellige absolute inset-x-0 -top-2.5 h-2.5!" aria-hidden="true"></div>
+
+  <!-- Motif discret -->
+  <div class="zellige pointer-events-none absolute inset-0 text-accent opacity-[0.07]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 pt-16 pb-8">
+
+    <!-- Engagements -->
+    <div class="grid gap-6 border-b border-on-primary/15 pb-12 sm:grid-cols-3">
+      @for (p of promises; track p.label) {
+      <div class="flex items-center justify-center gap-3 sm:justify-start">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 text-accent">
+          <mat-icon class="text-[20px]! h-[20px]! w-[20px]!">{{ p.icon }}</mat-icon>
+        </span>
+        <span class="font-display text-xl italic">{{ p.label }}</span>
+      </div>
+      }
+    </div>
+
+    <div class="grid gap-12 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+
+      <!-- Marque -->
+      <div class="max-w-sm text-center md:text-left">
+        <p class="font-display text-4xl font-semibold uppercase tracking-[0.28em]">Maison M</p>
+        <div class="ornament ornament-left mt-4 justify-center md:justify-start"><i></i></div>
+        <p class="mt-5 text-sm leading-relaxed text-on-primary/70">
+          Les rituels du hammam marocain, façonnés au Maroc : savon noir, rhassoul,
+          huile d'argan et eau de rose, 100&nbsp;% naturels.
+        </p>
+        <p class="arabic mt-5 text-3xl text-accent">طبيعي مئة بالمئة</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Pied de page" class="text-center md:text-left">
+        <p class="eyebrow mb-5 text-accent!">Explorer</p>
+        <ul class="flex flex-col gap-3 text-sm">
+          <li><a routerLink="/" class="text-on-primary/80 transition-colors hover:text-accent">Accueil</a></li>
+          <li><a routerLink="/shop" class="text-on-primary/80 transition-colors hover:text-accent">Boutique</a></li>
+          <li><a routerLink="/" fragment="apropos" class="text-on-primary/80 transition-colors hover:text-accent">À propos</a></li>
+          <li><a routerLink="/" fragment="rituel" class="text-on-primary/80 transition-colors hover:text-accent">Le rituel du hammam</a></li>
+          <li><a routerLink="/contact" class="text-on-primary/80 transition-colors hover:text-accent">Contact</a></li>
+          <li><a routerLink="/contact" fragment="faq" class="text-on-primary/80 transition-colors hover:text-accent">Questions fréquentes</a></li>
+          <li>
+            <a [href]="vintedUrl" target="_blank" rel="noopener noreferrer"
+              class="text-on-primary/80 transition-colors hover:text-accent">Notre boutique Vinted</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Infos -->
+      <div class="text-center md:text-left">
+        <p class="eyebrow mb-5 text-accent!">Notre promesse</p>
+        <ul class="flex flex-col gap-3 text-sm text-on-primary/80">
+          <li class="flex items-center justify-center gap-2 md:justify-start"><i class="khatam text-accent text-[10px]"></i> Ingrédients sourcés au Maroc</li>
+          <li class="flex items-center justify-center gap-2 md:justify-start"><i class="khatam text-accent text-[10px]"></i> Sans parabène ni silicone</li>
+          <li class="flex items-center justify-center gap-2 md:justify-start"><i class="khatam text-accent text-[10px]"></i> Commande via Vinted</li>
+          <li class="flex items-center justify-center gap-2 md:justify-start">
+            <i class="khatam text-accent text-[10px]"></i>
+            <a [href]="'mailto:' + email" class="break-all transition-colors hover:text-accent">{{ email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-3 border-t border-on-primary/15 pt-6 text-xs text-on-primary/60 sm:flex-row">
+      <p>
+        © {{ year }} Maison M — Tous droits réservés. ·
+        <a routerLink="/mentions-legales" class="underline underline-offset-2 hover:text-accent">Mentions légales &amp; confidentialité</a>
+      </p>
+      <p class="flex items-center gap-2">
+        <i class="khatam text-accent text-[8px]"></i>
+        La tradition marocaine, l'élégance du soin
+        <i class="khatam text-accent text-[8px]"></i>
+      </p>
+    </div>
+  </div>
+</footer>

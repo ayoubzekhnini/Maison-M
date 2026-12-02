@@ -1,0 +1,40 @@
+# ============================================================
+# ÉTAPE 1 : compiler (SDK .NET complet)
+# Contexte de build = racine du projet (voir docker-compose.yml)
+# ============================================================
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# Fichiers .csproj d'abord : "dotnet restore" n'est relancé que si les dépendances changent
+COPY MaisonM.slnx .
+COPY API/API.csproj ./API/
+COPY Core/Core.csproj ./Core/
+COPY Infrastructure/Infrastructure.csproj ./Infrastructure/
+RUN dotnet restore API/API.csproj
+
+COPY . .
+RUN dotnet publish API/API.csproj -c Release -o /app/publish --no-restore
+
+# ============================================================
+# ÉTAPE 2 : exécution (runtime seul, ~200 Mo au lieu de ~800 Mo)
+# ============================================================
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+
+# Dossiers d'écriture : images envoyées par l'admin et clés de chiffrement du cookie de session.
+# Créés ici avec les bons droits : un volume Docker vide en hérite au premier montage.
+RUN mkdir -p /app/wwwroot/images/products/uploads /keys \
+    && chown -R $APP_UID:$APP_UID /app/wwwroot/images/products/uploads /keys
+
+# Jamais en root dans le conteneur
+USER $APP_UID
+
+ENV ASPNETCORE_ENVIRONMENT=Production \
+    ASPNETCORE_URLS=http://+:8080 \
+    DataProtection__KeysPath=/keys
+
+# Secrets injectés au lancement (jamais dans l'image) :
+#   ConnectionStrings__MaisonMVintedConnection, Admin__Email, Admin__PasswordHash
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "API.dll"]

@@ -1,0 +1,32 @@
+<!-- Toute la carte est un vrai lien : navigable au clavier, ouvrable dans un nouvel onglet -->
+<a class="group flex flex-col" [routerLink]="['/shop', product().id]" [attr.aria-label]="product().name">
+
+  <!-- Cadre 3:4 (format des photos) sur fond blanc : l'image est affichée en entier, jamais recadrée -->
+  <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white border border-line
+              transition-all duration-300 group-hover:border-accent/60 group-hover:shadow-card-hover">
+    @if (product().isSoldOut) {
+    <span class="badge absolute bottom-3 left-1/2 -translate-x-1/2 z-10 bg-ink! text-white! whitespace-nowrap">Épuisé</span>
+    } @else if (product().isOnSale) {
+    <span class="badge absolute top-3 left-3 z-10 bg-danger! text-white!">Promo -{{ product().discountPercentage | number: '1.0-2' }} %</span>
+    } @else if (isNew()) {
+    <span class="badge absolute top-3 left-3 z-10">Nouveau</span>
+    }
+    @if (product().pictureUrl) {
+    <img [src]="product().pictureUrl" [alt]="product().name" width="450" height="600" loading="lazy" decoding="async"
+      class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+      [class.opacity-60]="product().isSoldOut" />
+    }
+
+    <!-- Voile bas -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-primary/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+  </div>
+
+  <!-- Infos -->
+  <div class="flex flex-col items-center gap-1 px-1 pt-4 text-center">
+    <p class="text-[10px] uppercase tracking-[0.25em] text-accent-strong">
+      {{ product().productType }}@if (product().format) { · {{ product().format }} }
+    </p>
+    <p class="font-display text-xl font-semibold text-ink leading-tight line-clamp-2">{{ product().name }}</p>
+    <app-price class="mt-1 block" [product]="product()" />
+  </div>
+</a>

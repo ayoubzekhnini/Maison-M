@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "Corps",
+    "Slug": "corps",
+    "DisplayOrder": 1
+  },
+  {
+    "Name": "Cheveux",
+    "Slug": "cheveux",
+    "DisplayOrder": 2
+  },
+  {
+    "Name": "Visage",
+    "Slug": "visage",
+    "DisplayOrder": 3
+  },
+  {
+    "Name": "Maquillage",
+    "Slug": "maquillage",
+    "DisplayOrder": 4
+  }
+]

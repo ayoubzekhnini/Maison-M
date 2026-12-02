@@ -1,0 +1,144 @@
+<header class="page-hero">
+  <p class="eyebrow mb-3">Contact &amp; FAQ</p>
+  <h1>Une question ? Un conseil ?</h1>
+  <div class="ornament mt-4"><i></i></div>
+  <p>Écrivez-nous, nous vous répondons avec plaisir. Les réponses aux questions fréquentes sont juste en dessous.</p>
+</header>
+
+<div class="mx-auto max-w-5xl py-10">
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" aria-labelledby="contact-title" class="scroll-mt-32 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+
+    <!-- Formulaire : prépare un e-mail (aucune donnée n'est envoyée au site) -->
+    <form [formGroup]="form" (ngSubmit)="prepare()" class="card p-6 md:p-8" novalidate>
+      <h2 id="contact-title" class="font-display text-3xl font-medium text-ink">Nous écrire</h2>
+      <p class="mt-1 mb-6 text-sm text-ink-soft">Choisissez un sujet, écrivez votre message : nous préparons l'e-mail pour vous.</p>
+
+      <div class="flex flex-col gap-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="field-label" for="c-name">Prénom (facultatif)</label>
+            <input id="c-name" class="input" formControlName="name" maxlength="80" autocomplete="given-name">
+          </div>
+          <div>
+            <span class="field-label">Sujet</span>
+            <app-select label="Sujet du message" formControlName="subject" [options]="subjectOptions" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="c-message">Votre message</label>
+          <textarea id="c-message" class="input min-h-36 rounded-2xl! py-3" formControlName="message" maxlength="1000"
+            placeholder="Ex : Quel produit me conseillez-vous pour une peau sèche ?"></textarea>
+          <div class="mt-1 flex justify-between text-xs">
+            @if (form.controls.message.invalid && form.controls.message.touched) {
+            <span class="text-danger">Écrivez au moins 10 caractères.</span>
+            } @else {
+            <span class="text-ink-muted">N'indiquez ni mot de passe ni donnée bancaire.</span>
+            }
+            <span class="text-ink-muted">{{ form.controls.message.value.length }}/1000</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+          <mat-icon>mail</mat-icon>
+          Préparer mon e-mail
+        </button>
+
+        <!-- Étape 2 : trois façons d'envoyer, pour que ça marche avec ou sans application de messagerie -->
+        @if (prepared() && form.valid) {
+        <div class="rounded-2xl border border-accent/40 bg-surface-alt p-4" role="status">
+          <p class="mb-3 text-sm font-medium text-ink">Votre e-mail est prêt. Comment l'envoyer ?</p>
+          <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <a [href]="mailtoHref" class="btn btn-secondary btn-sm">
+              <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">open_in_new</mat-icon>
+              Ma messagerie
+            </a>
+            <a [href]="gmailHref" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">open_in_new</mat-icon>
+              Avec Gmail
+            </a>
+            <button type="button" class="btn btn-secondary btn-sm" (click)="copyEmail()">
+              <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">content_copy</mat-icon>
+              Copier l'adresse
+            </button>
+          </div>
+          <p class="mt-3 text-xs text-ink-muted">
+            Ce formulaire n'enregistre rien : il ouvre votre messagerie avec le message déjà rédigé.
+          </p>
+        </div>
+        }
+      </div>
+    </form>
+
+    <!-- Coordonnées -->
+    <aside class="flex flex-col gap-4" aria-label="Autres moyens de nous joindre">
+      <div class="card p-6">
+        <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-alt text-accent-strong">
+          <mat-icon>alternate_email</mat-icon>
+        </span>
+        <p class="eyebrow mb-1">E-mail</p>
+        <a [href]="'mailto:' + email" class="break-all font-medium text-ink underline decoration-accent underline-offset-4">{{ email }}</a>
+        <p class="mt-2 text-sm text-ink-soft">Conseils, questions avant achat, réassort, partenariats : tout est le bienvenu.</p>
+      </div>
+
+      <div class="card p-6">
+        <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-alt text-accent-strong">
+          <mat-icon>storefront</mat-icon>
+        </span>
+        <p class="eyebrow mb-1">Une commande en cours ?</p>
+        <p class="text-sm text-ink-soft">
+          Pour le suivi ou un souci de livraison, la messagerie de votre commande sur Vinted est le moyen le plus rapide.
+        </p>
+        <a [href]="vintedUrl" target="_blank" rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-strong underline underline-offset-4">
+          Ouvrir notre boutique Vinted
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" aria-labelledby="faq-title" class="mt-20 scroll-mt-32">
+    <div class="section-head mb-10">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 id="faq-title">On vous répond</h2>
+      <div class="ornament"><i></i></div>
+    </div>
+
+    <div class="flex flex-col gap-10">
+      @for (group of faqGroups; track group.title) {
+      <div>
+        <h3 class="mb-4 flex items-center gap-3 font-display text-2xl font-semibold text-ink">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-alt text-accent-strong">
+            <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">{{ group.icon }}</mat-icon>
+          </span>
+          {{ group.title }}
+        </h3>
+
+        <!-- <details> natif : accessible au clavier et lecteurs d'écran, sans JavaScript -->
+        <div class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          @for (item of group.items; track item.question) {
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-medium text-ink
+                            transition-colors hover:bg-surface-alt [&::-webkit-details-marker]:hidden">
+              {{ item.question }}
+              <mat-icon class="shrink-0 text-accent-strong transition-transform duration-300 group-open:rotate-180">expand_more</mat-icon>
+            </summary>
+            <div class="flex flex-col gap-3 px-5 pb-5 text-sm leading-relaxed text-ink-soft">
+              @for (paragraph of item.answer; track paragraph) { <p>{{ paragraph }}</p> }
+            </div>
+          </details>
+          }
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="mt-12 text-center">
+      <p class="text-ink-soft">Votre question n'est pas dans la liste ?</p>
+      <a href="#contact" class="btn btn-secondary mt-3">Écrivez-nous</a>
+    </div>
+  </section>
+</div>

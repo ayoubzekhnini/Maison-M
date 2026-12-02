@@ -1,0 +1,99 @@
+<div class="flex flex-col gap-6">
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-base font-medium text-ink">Fréquentation du site</h2>
+    <div class="flex gap-2" role="group" aria-label="Période">
+      @for (p of periods; track p) {
+      <button type="button" class="chip" [attr.aria-pressed]="days() === p" (click)="days.set(p)">{{ p }} jours</button>
+      }
+    </div>
+  </div>
+
+  @if (stats(); as s) {
+  <!-- Chiffres clés -->
+  <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="card p-4">
+      <dt class="text-xs text-ink-muted">Visiteurs aujourd'hui</dt>
+      <dd class="font-display text-4xl font-semibold text-ink">{{ s.today.visitors | number }}</dd>
+    </div>
+    <div class="card p-4">
+      <dt class="text-xs text-ink-muted">Visites sur {{ s.periodDays }} jours</dt>
+      <dd class="font-display text-4xl font-semibold text-ink">{{ s.visitors | number }}</dd>
+    </div>
+    <div class="card p-4">
+      <dt class="text-xs text-ink-muted">Pages vues</dt>
+      <dd class="font-display text-4xl font-semibold text-ink">{{ s.pageViews | number }}</dd>
+    </div>
+    <div class="card p-4">
+      <dt class="text-xs text-ink-muted">Fiches produit consultées</dt>
+      <dd class="font-display text-4xl font-semibold text-ink">{{ s.productViews | number }}</dd>
+    </div>
+  </dl>
+
+  <!-- Visiteurs par jour -->
+  <figure class="card p-4 sm:p-5">
+    <figcaption class="mb-3 flex justify-between text-sm font-medium text-ink">
+      <span>Visiteurs uniques par jour</span>
+      <span class="text-xs font-normal text-ink-muted">max : {{ peak() }}</span>
+    </figcaption>
+    <div class="flex h-40 items-end gap-px border-b border-line" aria-hidden="true">
+      @for (d of s.daily; track d.date) {
+      <div class="flex h-full flex-1 items-end"
+        [title]="(d.date | date: 'd MMM') + ' : ' + d.visitors + ' visiteur(s), ' + d.pageViews + ' page(s) vue(s)'">
+        <div class="w-full rounded-t-sm bg-accent-strong" [style.height.%]="barHeight(d.visitors)"></div>
+      </div>
+      }
+    </div>
+    <div class="mt-1 flex justify-between text-xs text-ink-muted" aria-hidden="true">
+      <span>{{ s.daily[0].date | date: 'd MMM' }}</span>
+      <span>aujourd'hui</span>
+    </div>
+
+    <!-- Même information, lisible par un lecteur d'écran -->
+    <table class="sr-only">
+      <caption>Visiteurs et pages vues par jour</caption>
+      <thead><tr><th>Date</th><th>Visiteurs</th><th>Pages vues</th></tr></thead>
+      <tbody>
+        @for (d of s.daily; track d.date) {
+        <tr><td>{{ d.date | date: 'longDate' }}</td><td>{{ d.visitors }}</td><td>{{ d.pageViews }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </figure>
+
+  <!-- Produits les plus consultés -->
+  <div class="card p-4 sm:p-5">
+    <h3 class="mb-4 text-sm font-medium text-ink">Produits les plus consultés</h3>
+    <ol class="flex flex-col gap-3">
+      @for (p of s.topProducts; track p.id) {
+      <li class="flex items-center gap-3">
+        @if (p.pictureUrl) {
+        <img [src]="p.pictureUrl" alt="" width="36" height="48" loading="lazy"
+          class="h-12 w-9 shrink-0 rounded border border-line bg-white object-contain">
+        }
+        <div class="min-w-0 flex-1">
+          <div class="flex justify-between gap-3 text-sm">
+            <a [routerLink]="['/shop', p.id]" class="truncate font-medium text-ink hover:text-accent-strong">{{ p.name }}</a>
+            <span class="shrink-0 text-ink-soft">{{ p.views | number }} vue{{ p.views > 1 ? 's' : '' }}</span>
+          </div>
+          <div class="mt-1 h-1.5 rounded-full bg-surface-alt" aria-hidden="true">
+            <div class="h-full rounded-full bg-accent" [style.width.%]="barWidth(p.views)"></div>
+          </div>
+        </div>
+      </li>
+      } @empty {
+      <li class="text-sm text-ink-muted">Pas encore de consultation sur cette période.</li>
+      }
+    </ol>
+  </div>
+
+  <p class="text-xs leading-relaxed text-ink-muted">
+    Mesure anonyme, sans cookie. Vos propres visites (connecté en administrateur), les robots et les navigateurs demandant à ne pas
+    être suivis ne sont pas comptés. Un visiteur est compté une fois par jour : le total sur une période additionne les jours.
+  </p>
+  } @else if (stats() === null) {
+  <p class="card p-5 text-sm text-ink-soft">Statistiques indisponibles pour le moment.</p>
+  } @else {
+  <p class="card p-5 text-sm text-ink-muted">Chargement…</p>
+  }
+</div>

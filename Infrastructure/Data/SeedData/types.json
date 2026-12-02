@@ -1,0 +1,46 @@
+[
+  {
+    "Name": "Poudre",
+    "Slug": "poudre"
+  },
+  {
+    "Name": "Huile",
+    "Slug": "huile"
+  },
+  {
+    "Name": "Savon",
+    "Slug": "savon"
+  },
+  {
+    "Name": "Gommage",
+    "Slug": "gommage"
+  },
+  {
+    "Name": "Eau florale",
+    "Slug": "eau-florale"
+  },
+  {
+    "Name": "Coffret",
+    "Slug": "coffret"
+  },
+  {
+    "Name": "Crème",
+    "Slug": "creme"
+  },
+  {
+    "Name": "Baume",
+    "Slug": "baume"
+  },
+  {
+    "Name": "Argile",
+    "Slug": "argile"
+  },
+  {
+    "Name": "Masque",
+    "Slug": "masque"
+  },
+  {
+    "Name": "Sérum",
+    "Slug": "serum"
+  }
+]

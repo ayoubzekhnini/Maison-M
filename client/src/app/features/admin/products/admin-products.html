@@ -1,0 +1,131 @@
+<section aria-label="Mes produits">
+  <div class="card overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+      <h2 class="text-base font-medium text-ink">{{ totalCount() }} produit(s)</h2>
+      <button mat-flat-button type="button" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Ajouter un produit
+      </button>
+    </div>
+
+    <!-- Téléphone et petite tablette : une carte par produit -->
+    <ul class="divide-y divide-line border-t border-line lg:hidden">
+      @if (loading()) {
+      <li class="p-5 text-center text-sm text-ink-muted">Chargement…</li>
+      } @else {
+      @for (p of products(); track p.id) {
+      <li class="flex gap-3 p-4">
+        @if (p.pictureUrl) {
+        <img [src]="p.pictureUrl" [alt]="p.name" width="60" height="80" loading="lazy"
+          class="h-20 w-15 shrink-0 rounded-lg border border-line bg-white object-contain">
+        }
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-ink">{{ p.name }}</p>
+          <p class="text-xs text-ink-muted">{{ categoryNames(p) }} · {{ p.productType }}</p>
+          <div class="mt-1 flex flex-wrap items-center gap-2 text-sm">
+            @if (p.isOnSale) {
+            <span class="font-medium text-danger">{{ p.currentPrice | currency }}</span>
+            <s class="text-xs text-ink-muted">{{ p.price | currency }}</s>
+            <span class="badge bg-danger! text-white!">Promo</span>
+            } @else {
+            <span class="font-medium text-ink">{{ p.price | currency }}</span>
+            @if (p.discountPercentage) { <span class="badge">Promo programmée ou terminée</span> }
+            }
+            @if (!p.isActive) { <span class="badge bg-surface-alt text-ink-muted">Masqué</span> }
+            @if (p.isSoldOut) { <span class="badge bg-danger-soft text-danger">Épuisé</span> }
+          </div>
+          <div class="mt-2 flex gap-2">
+            <a [routerLink]="['/shop', p.id]" class="btn btn-secondary btn-icon" [attr.aria-label]="'Voir ' + p.name + ' sur le site'">
+              <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">visibility</mat-icon>
+            </a>
+            <button type="button" class="btn btn-secondary btn-icon" (click)="openEditDialog(p)" [attr.aria-label]="'Modifier ' + p.name">
+              <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">edit</mat-icon>
+            </button>
+            <button type="button" class="btn btn-secondary btn-icon" (click)="delete(p)" [disabled]="deletingId() === p.id"
+              [attr.aria-label]="'Supprimer ' + p.name">
+              <mat-icon class="text-[20px]! w-[20px]! h-[20px]! text-danger">delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </li>
+      } @empty {
+      <li class="p-5 text-center text-sm text-ink-muted">Aucun produit pour le moment.</li>
+      }
+      }
+    </ul>
+
+    <!-- Ordinateur : tableau -->
+    <div class="hidden overflow-x-auto lg:block">
+      <table class="w-full text-left text-sm">
+        <thead class="text-xs uppercase tracking-wide text-ink-muted">
+          <tr>
+            <th class="px-5 py-2 font-medium">Produit</th>
+            <th class="px-5 py-2 font-medium">Catégories · type</th>
+            <th class="px-5 py-2 font-medium">Prix</th>
+            <th class="px-5 py-2 font-medium">Statut</th>
+            <th class="px-5 py-2 font-medium">Vinted</th>
+            <th class="px-5 py-2"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (loading()) {
+          <tr><td colspan="6" class="px-5 py-6 text-center text-ink-muted">Chargement…</td></tr>
+          } @else {
+          @for (p of products(); track p.id) {
+          <tr class="border-t border-line transition-colors hover:bg-surface-alt">
+            <td class="px-5 py-3">
+              <div class="flex items-center gap-3">
+                @if (p.pictureUrl) {
+                <img [src]="p.pictureUrl" [alt]="p.name" width="40" height="40" loading="lazy"
+                  class="h-10 w-10 shrink-0 rounded-lg border border-line object-contain bg-white">
+                }
+                <span class="font-medium text-ink">{{ p.name }}</span>
+              </div>
+            </td>
+            <td class="px-5 py-3 text-ink-soft">{{ categoryNames(p) }}<span class="block text-xs text-ink-muted">{{ p.productType }}@if (p.format) { · {{ p.format }} }</span></td>
+            <td class="px-5 py-3">
+              @if (p.isOnSale) {
+              <span class="font-medium text-danger">{{ p.currentPrice | currency }} <span class="text-xs">(-{{ p.discountPercentage }} %)</span></span>
+              <s class="block text-xs text-ink-muted">{{ p.price | currency }}</s>
+              } @else {
+              <span class="text-ink">{{ p.price | currency }}</span>
+              @if (p.discountPercentage) { <span class="block text-xs text-ink-muted">Promo -{{ p.discountPercentage }} % programmée ou terminée</span> }
+              }
+            </td>
+            <td class="px-5 py-3">
+              <div class="flex flex-wrap gap-1">
+                @if (!p.isActive) { <span class="badge normal-case! tracking-normal! text-xs! bg-surface-alt text-ink-muted">Masqué</span> }
+                @if (p.isSoldOut) { <span class="badge normal-case! tracking-normal! text-xs! bg-danger-soft text-danger">Épuisé</span> }
+                @if (p.isActive && !p.isSoldOut) { <span class="badge normal-case! tracking-normal! text-xs! bg-success/10 text-success">En vente</span> }
+              </div>
+            </td>
+            <td class="px-5 py-3 text-ink-soft">
+              @if (p.vintedUrl) {
+              <a [href]="p.vintedUrl" target="_blank" rel="noopener noreferrer" class="text-accent-strong underline"
+                [attr.aria-label]="'Annonce Vinted de ' + p.name">Annonce</a>
+              } @else {
+              <span class="text-ink-muted" title="Le bouton mènera vers le profil Vinted">Profil</span>
+              }
+            </td>
+            <td class="px-5 py-3 text-right whitespace-nowrap">
+              <a [routerLink]="['/shop', p.id]" class="btn btn-ghost btn-icon btn-sm" [attr.aria-label]="'Voir ' + p.name + ' sur le site'">
+                <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">visibility</mat-icon>
+              </a>
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" (click)="openEditDialog(p)" [attr.aria-label]="'Modifier ' + p.name">
+                <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">edit</mat-icon>
+              </button>
+              <button type="button" class="btn btn-ghost btn-icon btn-sm" (click)="delete(p)" [disabled]="deletingId() === p.id"
+                [attr.aria-label]="'Supprimer ' + p.name">
+                <mat-icon class="text-[18px]! w-[18px]! h-[18px]! text-danger">delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+          } @empty {
+          <tr><td colspan="6" class="px-5 py-6 text-center text-ink-muted">Aucun produit pour le moment.</td></tr>
+          }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

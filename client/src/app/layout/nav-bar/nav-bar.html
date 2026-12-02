@@ -1,0 +1,97 @@
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md">
+
+  <!-- Barre d'annonce -->
+  <div class="h-7 bg-primary text-on-primary text-[11px] tracking-[0.18em] uppercase flex items-center justify-center gap-3 px-4">
+    <i class="khatam text-accent text-[9px] hidden sm:inline-block"></i>
+    <span class="truncate">{{ announcement }}</span>
+    <i class="khatam text-accent text-[9px] hidden sm:inline-block"></i>
+    <span class="arabic hidden lg:inline text-[15px] normal-case tracking-normal text-accent-soft leading-none pt-0.5">مرحبا بكم</span>
+  </div>
+
+  <!-- Barre principale -->
+  <div class="relative border-b border-line h-15">
+    <div class="flex items-center justify-between max-w-7xl mx-auto px-6 h-full gap-4 lg:gap-8">
+
+      <!-- Hamburger (mobile) -->
+      <button type="button" class="btn btn-ghost btn-icon md:hidden" aria-label="Menu"
+        [attr.aria-expanded]="mobileMenuOpen()" (click)="toggleMobileMenu()">
+        <mat-icon>{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+
+      <!-- Logo -->
+      <a routerLink="/" aria-label="Maison M — accueil" class="shrink-0">
+        <img src="/images/logo.png" alt="Maison M" class="max-h-14 w-auto" width="160" height="56">
+      </a>
+
+      <!-- Liens (desktop) -->
+      <nav class="hidden md:flex items-center gap-1 whitespace-nowrap" aria-label="Navigation principale">
+        <a mat-button routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
+        <a mat-button routerLink="/shop" routerLinkActive="nav-active">Boutique</a>
+        <a mat-button routerLink="/" fragment="apropos">À propos</a>
+        <a mat-button routerLink="/" fragment="rituel">Le rituel</a>
+        <a mat-button routerLink="/contact" routerLinkActive="nav-active">Contact</a>
+      </nav>
+
+      <!-- Recherche (desktop) -->
+      <div class="relative hidden lg:block flex-1 max-w-xs">
+        <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-accent text-[18px]! w-[18px]! h-[18px]!">search</mat-icon>
+        <input #desktopSearch type="search" class="input input-sm pl-11" placeholder="Rechercher un soin..."
+          aria-label="Rechercher un produit" maxlength="100" (keyup.enter)="search(desktopSearch.value)">
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 ml-auto md:ml-0">
+
+        <!-- Visible uniquement quand l'administrateur est connecté -->
+        @if (auth.isAdmin()) {
+        <!-- L'enveloppe masque le groupe sur téléphone (les styles Material l'emporteraient sur "hidden") -->
+        <div class="hidden items-center gap-2 md:flex">
+          <a routerLink="/admin" routerLinkActive="nav-active" mat-stroked-button aria-label="Administration">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span class="hidden xl:inline">Administration</span>
+          </a>
+          <button type="button" class="btn btn-ghost btn-icon" aria-label="Déconnexion" (click)="logout()">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+        }
+
+        <!-- Commande : sur Vinted -->
+        <a [href]="vintedUrl" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary gap-2" aria-label="Commander sur Vinted (nouvel onglet)">
+          <mat-icon class="text-[20px]!">storefront</mat-icon>
+          <span class="text-sm font-medium"><span class="hidden sm:inline">Commander sur </span>Vinted</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frise zellige sous la barre -->
+  <div class="trim-zellige absolute inset-x-0 -bottom-2.5 opacity-70 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Menu mobile -->
+  @if (mobileMenuOpen()) {
+  <div class="md:hidden border-b border-line bg-surface px-6 pb-6 pt-4 shadow-lg relative z-10">
+    <div class="relative mb-4">
+      <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-accent text-[18px]! w-[18px]! h-[18px]!">search</mat-icon>
+      <input #mobileSearch type="search" class="input pl-11" placeholder="Rechercher un soin..."
+        aria-label="Rechercher un produit" maxlength="100" (keyup.enter)="search(mobileSearch.value)">
+    </div>
+
+    <nav class="flex flex-col gap-1" aria-label="Navigation mobile">
+      <a mat-button routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}" class="justify-start!">Accueil</a>
+      <a mat-button routerLink="/shop" routerLinkActive="nav-active" class="justify-start!">Boutique</a>
+      <a mat-button routerLink="/" fragment="apropos" class="justify-start!">À propos</a>
+      <a mat-button routerLink="/" fragment="rituel" class="justify-start!">Le rituel</a>
+      <a mat-button routerLink="/contact" routerLinkActive="nav-active" class="justify-start!">Contact &amp; FAQ</a>
+      @if (auth.isAdmin()) {
+      <a mat-button routerLink="/admin" routerLinkActive="nav-active" class="justify-start!">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Administration
+      </a>
+      <button mat-stroked-button type="button" (click)="logout()"><mat-icon>logout</mat-icon> Déconnexion</button>
+      }
+    </nav>
+  </div>
+  }
+</header>

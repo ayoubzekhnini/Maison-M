@@ -1,0 +1,166 @@
+<!-- Bandeau de titre -->
+<header class="page-hero">
+  <p class="eyebrow mb-3">Boutique</p>
+  <h1>Les trésors du hammam</h1>
+  <div class="ornament mt-4"><i></i></div>
+  <p>Des soins 100 % naturels, façonnés au Maroc selon des gestes ancestraux.</p>
+</header>
+
+<div class="mx-auto flex max-w-7xl flex-col gap-4 py-6">
+
+  <!-- Catégories : le premier choix, toujours visible (défilement horizontal sur téléphone) -->
+  <nav class="-mx-6 overflow-x-auto px-6 py-1 [scrollbar-width:none]" aria-label="Catégories">
+    <ul class="flex w-max gap-2 sm:mx-auto">
+      <li>
+        <button type="button" class="chip chip-lg" [attr.aria-pressed]="filters().category.length === 0 && !bundlesSelected()"
+          (click)="showAll()">Tout</button>
+      </li>
+      @for (c of facets().categories; track c.value) {
+      <li>
+        <button type="button" class="chip chip-lg" [attr.aria-pressed]="filters().category.includes(c.value)"
+          (click)="toggleCategory(c.value)">
+          {{ c.label }} <span class="chip-count">{{ c.count }}</span>
+        </button>
+      </li>
+      }
+      @if (facets().promoCount > 0 || filters().promo) {
+      <li>
+        <button type="button" class="chip chip-lg chip-promo" [attr.aria-pressed]="filters().promo"
+          (click)="update({ promo: !filters().promo })">
+          <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">sell</mat-icon>
+          Promotions <span class="chip-count">{{ facets().promoCount }}</span>
+        </button>
+      </li>
+      }
+      @if (hasBundles()) {
+      <li>
+        <button type="button" class="chip chip-lg" [attr.aria-pressed]="bundlesSelected()" (click)="toggleBundles()">
+          <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">redeem</mat-icon>
+          Coffrets
+        </button>
+      </li>
+      }
+    </ul>
+  </nav>
+
+  <!-- Recherche, tri, bouton filtres -->
+  <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface-alt/60 p-3">
+    <div class="relative w-full sm:w-auto sm:min-w-64 sm:flex-1 sm:max-w-md">
+      <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-accent text-[18px]! w-[18px]! h-[18px]!">search</mat-icon>
+      <input #search type="search" class="input pl-11" placeholder="Rechercher un produit..." maxlength="100"
+        aria-label="Rechercher un produit" [value]="filters().search" (input)="onSearchInput(search.value)">
+    </div>
+
+    <button type="button" class="btn btn-secondary shrink-0 bg-surface lg:hidden" (click)="drawerOpen.set(true)"
+      aria-haspopup="dialog">
+      <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">tune</mat-icon>
+      Filtres
+      @if (panelFilterCount() > 0) { <span class="badge">{{ panelFilterCount() }}</span> }
+    </button>
+
+    <div class="flex min-w-0 flex-1 items-center gap-2 text-sm text-ink-soft sm:ml-auto sm:flex-none">
+      <span class="hidden sm:inline" aria-hidden="true">Trier par</span>
+      <app-select class="w-full min-w-0 sm:w-56" label="Trier les produits" [options]="sortOptions" [value]="filters().sort"
+        (valueChange)="onSortChange($event)" />
+    </div>
+  </div>
+
+  <div class="lg:grid lg:grid-cols-[16rem_1fr] lg:gap-8">
+
+    <!-- Filtres (ordinateur) -->
+    <aside class="hidden lg:block" aria-label="Filtres">
+      <div class="card sticky top-32 max-h-[calc(100dvh-9rem)] overflow-y-auto p-5">
+        <app-filter-panel idPrefix="side" [facets]="facets()" [filters]="filters()" (changed)="update($event)" />
+      </div>
+    </aside>
+
+    <!-- Résultats -->
+    <section #results class="flex min-w-0 scroll-mt-32 flex-col gap-4" aria-label="Produits">
+
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="mr-1 text-sm text-ink-soft" role="status" aria-live="polite">
+          @if (isLoading()) { Chargement… } @else { {{ count() }} produit{{ count() > 1 ? 's' : '' }} }
+        </p>
+
+        <!-- Filtres actifs : chacun se retire d'un clic -->
+        @for (f of activeFilters(); track f.key) {
+        <button type="button" class="chip chip-active" (click)="update(f.remove)" [attr.aria-label]="'Retirer le filtre ' + f.label">
+          {{ f.label }}
+          <mat-icon class="text-[16px]! w-[16px]! h-[16px]!">close</mat-icon>
+        </button>
+        }
+        @if (activeFilters().length > 0) {
+        <button type="button" class="min-h-10 px-2 text-sm font-medium text-accent-strong underline underline-offset-4"
+          (click)="clearAll()">Tout effacer</button>
+        }
+      </div>
+
+      @if (failed()) {
+      <p class="py-16 text-center text-ink-soft">Les produits ne peuvent pas être affichés pour le moment. Réessayez dans un instant.</p>
+      } @else if (products(); as page) {
+        @if (page.data.length > 0) {
+        <div class="grid grid-cols-2 gap-x-4 gap-y-7 transition-opacity sm:grid-cols-3 xl:grid-cols-4"
+          [class.opacity-50]="isLoading()">
+          @for (product of page.data; track product.id) {
+          <app-product-item [product]="product" />
+          }
+        </div>
+        } @else if (!isLoading()) {
+        <div class="flex flex-col items-center justify-center gap-3 py-20 text-center">
+          <div class="flex h-24 w-20 items-center justify-center rounded-t-full border border-accent/40 bg-surface-alt">
+            <mat-icon class="text-4xl! text-accent">search_off</mat-icon>
+          </div>
+          <p class="mt-2 font-display text-3xl font-medium text-ink">Aucun produit trouvé</p>
+          <p class="text-sm text-ink-soft">Retirez un filtre pour élargir votre recherche.</p>
+          <button type="button" class="btn btn-secondary mt-2" (click)="clearAll()">Réinitialiser les filtres</button>
+        </div>
+        }
+      }
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+      <nav class="mt-4 flex items-center justify-center gap-5 border-t border-line pt-6" aria-label="Pagination">
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Page précédente"
+          [disabled]="filters().page <= 1" (click)="goToPage(filters().page - 1, results)">
+          <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">chevron_left</mat-icon>
+        </button>
+        <p class="min-w-24 text-center text-sm text-ink-soft">
+          <span class="font-medium text-ink">{{ filters().page }}</span> / {{ totalPages() }}
+        </p>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Page suivante"
+          [disabled]="filters().page >= totalPages()" (click)="goToPage(filters().page + 1, results)">
+          <mat-icon class="text-[20px]! w-[20px]! h-[20px]!">chevron_right</mat-icon>
+        </button>
+      </nav>
+      }
+    </section>
+  </div>
+</div>
+
+<!-- Tiroir de filtres (téléphone et tablette) -->
+@if (drawerOpen()) {
+<div class="fixed inset-0 z-[60] flex items-end justify-center sm:items-center lg:hidden">
+  <div class="absolute inset-0 bg-black/40" (click)="drawerOpen.set(false)" aria-hidden="true"></div>
+
+  <div cdkTrapFocus [cdkTrapFocusAutoCapture]="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+    class="relative flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-surface shadow-2xl sm:max-w-md sm:rounded-3xl">
+    <div class="flex items-center justify-between border-b border-line px-5 py-3">
+      <h2 id="drawer-title" class="font-display text-2xl font-semibold text-ink">Filtres</h2>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Fermer les filtres" (click)="drawerOpen.set(false)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="overflow-y-auto overscroll-contain px-5 py-5">
+      <app-filter-panel idPrefix="drawer" [facets]="facets()" [filters]="filters()" (changed)="update($event)" />
+    </div>
+
+    <div class="flex gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <button type="button" class="btn btn-ghost" (click)="clearAll()" [disabled]="activeFilters().length === 0">Effacer</button>
+      <button type="button" class="btn btn-primary flex-1" (click)="drawerOpen.set(false)">
+        Voir {{ count() }} produit{{ count() > 1 ? 's' : '' }}
+      </button>
+    </div>
+  </div>
+</div>
+}
